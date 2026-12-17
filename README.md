@@ -2,7 +2,7 @@
 
 **Get software and daily work tools from AI that are as dependable as a professional team's, even if you don't write code yourself.**
 
-Works with ChatGPT, Claude, Grok, Grokbot, Cursor, Claude Code, Codex and any AI that can read text. Version **5.1**.
+Works with ChatGPT, Claude, Grok, Grokbot, Cursor, Claude Code, Codex and any AI that can read text. Version **5.1.4**.
 
 ---
 
