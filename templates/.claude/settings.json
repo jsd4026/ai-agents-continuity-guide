@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git rebase*)",
+      "Bash(diskutil erase*)",
+      "Bash(mkfs*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Context was compacted. Re-run the start ritual: read CLAUDE.md, CONTEXT_BRIEF.md, DECISIONS.md, SPEC.md, RUNBOOK.md, tasks/lessons.md, OPEN_QUESTIONS.md.'; for f in RUNBOOK.md tasks/todo.md tasks/lessons.md OPEN_QUESTIONS.md; do [ -f \"$f\" ] && { echo \"--- $f (top) ---\"; head -n 25 \"$f\"; }; done"
+          }
+        ]
+      }
+    ]
+  }
+}
