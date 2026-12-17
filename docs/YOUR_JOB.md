@@ -28,3 +28,5 @@ You don't need to understand the technical parts. Your AI sets them up and expla
 | It asks lots of small questions | `Decide those yourself within the spec and log them. Put only owner questions in the daily list.` |
 | It seems confused or forgetful | `Run the start ritual: read the records and tell me where things stand.` |
 | Your daily tool says "nothing found" | `Prove the run worked: show today's known-match control and the per-site checks.` |
+
+<!-- END OF FILE: docs/YOUR_JOB.md -->

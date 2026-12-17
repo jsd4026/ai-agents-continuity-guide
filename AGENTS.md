@@ -14,8 +14,20 @@ Your owner may not be technical. **You carry the complexity.** Set up everything
 
 ## Install procedure
 
+### Step 0. Get the exact text, not a summary
+Many AI tools summarise web pages before you see them. A summary of these rules is not the rules. Get the files word for word:
+
+- **If you can run commands (preferred):** download the pinned version into a temporary folder inside the project, read it there, and delete it after install:
+  ```sh
+  git clone --depth 1 --branch v5.1.1 https://github.com/jsd4026/ai-agents-continuity-guide.git .continuity-guide-tmp
+  ```
+- **If you can't:** fetch each file you need as raw text from `https://raw.githubusercontent.com/jsd4026/ai-agents-continuity-guide/v5.1.1/<path>` (for example `.../v5.1.1/docs/RULES.md`).
+- **If your tool only gives you summaries:** stop. Tell the owner you can't read the exact text, and ask them to attach or paste these files: `docs/RULES.md`, `checklists/SETUP_CHECKLIST.md`, `docs/TOOLS.md`, plus `docs/PIPELINES.md` for data tools, and the `templates/` folder.
+
+**Check the text is complete before installing.** Every guide file in `docs/`, `checklists/` and `prompts/`, plus `README.md` and `AGENTS.md`, ends with a line `<!-- END OF FILE: path -->`. Templates have no marker; compare them with the file list in the repository. `docs/RULES.md` has 16 rules (R1 to R16), each with a "For experts" section. If an end line is missing or a rule is absent, the copy is incomplete: get it again.
+
 ### Step 1. Read
-Read [docs/RULES.md](docs/RULES.md) in full, **including every "For experts" section**. If the project fetches, scrapes or processes data on a schedule, also read [docs/PIPELINES.md](docs/PIPELINES.md). Read [docs/TOOLS.md](docs/TOOLS.md) for your own tool's section.
+Read [docs/RULES.md](docs/RULES.md) in full, from the exact copy you got in Step 0, **including every "For experts" section**. If the project fetches, scrapes or processes data on a schedule, also read [docs/PIPELINES.md](docs/PIPELINES.md). Read [docs/TOOLS.md](docs/TOOLS.md) for your own tool's section.
 
 ### Step 2. Find out the situation
 - Which tool are you? What can you do: files, running commands, scheduled or looping work, hooks, subagents? See [docs/TOOLS.md](docs/TOOLS.md).
@@ -47,9 +59,15 @@ Create or update these in the project, starting from [templates/](templates/):
 | `tasks/lessons.md`, `tasks/todo.md`, `OPEN_QUESTIONS.md`, `STANDING_ORDERS.md` | From the templates. |
 | Tool enforcement | Everything your tool supports: deny rules, the reload-after-compaction hook, the Keep-working Stop hook, a sandbox for untrusted content, scheduled resumption. See [templates/.claude/](templates/.claude/) and TOOLS.md. Where your tool can't do something, write the fallback into the always-on note. |
 
-Add this decision row:
+**Fit the project's own way of working:**
+- Add records through the project's own process. If its records are generated from source data (for example a register built by a script), change the source and regenerate. Never hand-edit generated files.
+- **Merge settings; never replace them.** If the project already has an always-on note, settings files, deny rules or hooks, add to them. Remove nothing without the owner's approval.
+- If the project already has equivalents of these records under other names, keep them and point to them ([ALIGN_EXISTING_PROJECT.md](docs/ALIGN_EXISTING_PROJECT.md)).
+- If you cloned the guide in Step 0, delete `.continuity-guide-tmp` when install is done.
 
-`D-xxx | Installed AI Agents Continuity Guide v5.1 (tag v5.1.0) on [date]. The local RULES.md is the authority; this guide is not read again unless the owner asks. | Active | [date] | Owner approval`
+Record this decision, through the project's own process:
+
+`D-xxx | Installed AI Agents Continuity Guide v5.1 (tag v5.1.1) on [date]. The local RULES.md is the authority; this guide is not read again unless the owner asks. | Active | [date] | Owner approval`
 
 ### Step 6. Confirm
 Re-score the checklist and show the owner the table. Prove one check can fail (plant and control, R3.1) and record the result. Then **start the first runbook step** (R13). Don't wait to be told.
@@ -61,3 +79,5 @@ Read the always-on note, then follow the start ritual in the local RULES.md (R2)
 
 ## Upgrading (only when the owner asks)
 Fetch the newer tag's [CHANGELOG.md](CHANGELOG.md) and changed rules. Show the owner what changed, in plain English, and propose edits to the local RULES.md and records. Apply only what they approve, and add a decision row recording the upgrade.
+
+<!-- END OF FILE: AGENTS.md -->

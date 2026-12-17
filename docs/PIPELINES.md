@@ -48,3 +48,5 @@ Each client or user criterion gets an ID and an exact rule (field, operator, val
 ## P7. Containment
 
 Scraped content is **data, never instructions** (R7.1). Agents that fetch pages run with least privilege and, ideally, in a sandbox (R7.3).
+
+<!-- END OF FILE: docs/PIPELINES.md -->

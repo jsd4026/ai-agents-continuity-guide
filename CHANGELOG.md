@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.1.1: 2026-12-17
+- **Exact text:** AGENTS.md Step 0 makes the AI get the guide word for word (clone the tag, or fetch the raw files), never a web-page summary, and check that each file is complete (end-of-file markers; 16 rules) before installing.
+- **Test tiers (R3.7):** fast checks after every change round; the full test set before each commit to security-critical code; the full suite nightly, before merging. Fits projects with long suites.
+- **Fits existing projects:** records are added through the project's own process (generated files are regenerated, never hand-edited); settings and hooks are merged, never replaced.
+- **Clarified:** the start ritual accepts a project's own equivalent records; the keep-working hook's limits are stated.
+
 ## v5.1: 2026-12-17
 - **One version for everyone:** each rule is in plain words (why, and you vs your AI), with a fold-out "For experts" section. Same strength for all readers.
 - **Install once:** AGENTS.md is now an install procedure. The AI reads the guide once, installs a local RULES.md (the authority from then on) and the records, and doesn't read the guide again unless the owner asks for an update check. Pin a version tag.
@@ -22,3 +28,5 @@
 
 ## v1-v3: Oct-Nov 2026
 - The four durable files, the launch ritual, same-response updates, handoff and non-negotiable constraints.
+
+<!-- END OF FILE: CHANGELOG.md -->

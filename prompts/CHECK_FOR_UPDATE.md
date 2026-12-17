@@ -7,3 +7,5 @@ If there is, read its CHANGELOG.md and changed rules. Tell me in plain English w
 matters for this project. Propose exact edits to our RULES.md and records. Change nothing until I approve,
 then record the upgrade as a decision.
 ```
+
+<!-- END OF FILE: prompts/CHECK_FOR_UPDATE.md -->

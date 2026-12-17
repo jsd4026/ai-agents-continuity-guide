@@ -69,3 +69,5 @@ Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, w
 | C36 | Does every run include a known-match control per source, plus a weekly golden set? | P2 |
 | C37 | Do unclassifiable records go to review, and are missed runs reported as MISSED? | P3 |
 | C38 | Is there a rule for where captured personal data is stored, who sees it, and when it's deleted? | P4 |
+
+<!-- END OF FILE: checklists/SETUP_CHECKLIST.md -->

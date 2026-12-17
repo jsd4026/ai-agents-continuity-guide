@@ -25,3 +25,5 @@ The rules come from running multi-agent builds in practice, checked against publ
 ## Unverified or not used
 
 Some figures circulating about prompt-injection success rates under broad goals couldn't be traced to a primary source, so they aren't quoted here. The rule (R4.3) rests on the verified papers above.
+
+<!-- END OF FILE: docs/SOURCES.md -->

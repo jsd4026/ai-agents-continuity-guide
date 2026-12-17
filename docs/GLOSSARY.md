@@ -24,3 +24,5 @@
 | Standing orders | Your long-running instructions, kept in a file the AI rereads. |
 | Subagent | A helper AI started by your main AI for one task. |
 | Tag (version tag) | A fixed, named snapshot of a repository that never changes, like "v5.1.0". |
+
+<!-- END OF FILE: docs/GLOSSARY.md -->

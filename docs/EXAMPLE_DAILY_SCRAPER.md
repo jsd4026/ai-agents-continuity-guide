@@ -56,3 +56,5 @@ Need from you: nothing. Fixing site C now (runbook R-21); a postmortem will foll
 ```
 
 That second report is the whole point. Without the method, it would have said "1 match" and nobody would know site C was blind.
+
+<!-- END OF FILE: docs/EXAMPLE_DAILY_SCRAPER.md -->

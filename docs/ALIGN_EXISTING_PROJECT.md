@@ -17,7 +17,7 @@ Most projects already have some of this, under other names. Aligning means **map
 2. **Score:** run [checklists/SETUP_CHECKLIST.md](../checklists/SETUP_CHECKLIST.md) and record the evidence.
 3. **Map:** make a table of method file | existing file | action (keep / point to / create / merge).
 4. **Propose:** a numbered change list, highest value first, with the rule ID for each. Owner approves.
-5. **Apply:** make the approved changes, install the local RULES.md, and record the install as a decision row ("Installed AI Agents Continuity Guide v5.1, tag v5.1.0").
+5. **Apply:** make the approved changes, install the local RULES.md, and record the install as a decision row ("Installed AI Agents Continuity Guide v5.1, tag v5.1.1").
 6. **Confirm:** re-run the checklist and record the results in the runbook.
 7. **Prove one check:** pick the highest-risk existing test and show it can fail (plant and control). Many existing tests can't; that's normal, and finding them is the point.
 
@@ -34,3 +34,5 @@ Most projects already have some of this, under other names. Aligning means **map
 | The AI stops after every side question | Add the keep-working rule (R13) to the always-on note and, where the tool allows, the Stop hook or a scheduled task. |
 | Several AIs, each with its own notes | Pick one lead and one set of records (R16); fold the others' notes into them. |
 | "Done" means it passed on the AI's own setup | Add the three proof levels (R14); only real-proven counts. |
+
+<!-- END OF FILE: docs/ALIGN_EXISTING_PROJECT.md -->

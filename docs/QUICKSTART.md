@@ -15,3 +15,5 @@ The AI tells you where things stand, what it will set up, and what it needs from
 
 ## After that
 Your job is one page: [YOUR_JOB.md](YOUR_JOB.md). The AI works from your project's records and keeps going (rule R13). It doesn't read this guide again unless you ask it to check for a newer version ([prompts/CHECK_FOR_UPDATE.md](../prompts/CHECK_FOR_UPDATE.md)).
+
+<!-- END OF FILE: docs/QUICKSTART.md -->

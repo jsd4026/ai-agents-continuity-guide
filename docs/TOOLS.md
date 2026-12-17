@@ -38,3 +38,5 @@ Tools change often. These notes describe the kind of feature to use, and the fal
 
 ## Using several tools together
 For example: Claude for planning and review, Grok or Grokbot for building and daily runs. Follow R16: one lead keeps the records, the others work to its briefs, and only your words approve. Keep one set of records (for example in a shared folder or repository) that every tool reads.
+
+<!-- END OF FILE: docs/TOOLS.md -->

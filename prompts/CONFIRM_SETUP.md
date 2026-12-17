@@ -7,3 +7,5 @@ Run the start ritual from this project's RULES.md: read the records, summarise w
 the setup checklist in RULES.md's source guide version (recorded in DECISIONS.md). Show me the table,
 then continue the runbook.
 ```
+
+<!-- END OF FILE: prompts/CONFIRM_SETUP.md -->

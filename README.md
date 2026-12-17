@@ -33,8 +33,9 @@ This guide fixes all of these. **You don't need to understand the technical part
 
 ```text
 Set up this project using the AI Agents Continuity Guide v5.1:
-https://github.com/jsd4026/ai-agents-continuity-guide/tree/v5.1.0
-Start with AGENTS.md. Read it once, install the method into this project's own files,
+https://github.com/jsd4026/ai-agents-continuity-guide/tree/v5.1.1
+Start with AGENTS.md. Get the exact files (clone the tag if you can run commands; never rely
+on a web-page summary). Read it once, install the method into this project's own files,
 explain in plain English what you set up and what you need from me, then keep working
 from the project's own records, not from that website.
 ```
@@ -100,7 +101,7 @@ flowchart LR
 
 - **AI agents:** start at [AGENTS.md](AGENTS.md). It's an install procedure: read once, set up, then work from the project's records.
 - **Developers:** every rule in [docs/RULES.md](docs/RULES.md) has a "For experts" section: hooks, plant-and-control, exact-line exceptions, sandboxing, Stop-hook continuation, evidence tiers. Templates are in [templates/](templates/); the scored checklist is in [checklists/SETUP_CHECKLIST.md](checklists/SETUP_CHECKLIST.md).
-- **Pin a version.** Point agents at a tag (for example `tree/v5.1.0`), never at `main`, so a later edit can't change what a running project follows.
+- **Pin a version.** Point agents at a tag (for example `tree/v5.1.1`), never at `main`, so a later edit can't change what a running project follows.
 
 ## Repository layout
 
@@ -125,3 +126,5 @@ CHANGELOG.md                     versions
 ## Licence
 
 [CC BY 4.0](LICENSE): use, adapt and share, with credit. Suggestions welcome as [issues](https://github.com/jsd4026/ai-agents-continuity-guide/issues).
+
+<!-- END OF FILE: README.md -->
