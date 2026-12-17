@@ -1,0 +1,40 @@
+# Setup for each AI tool
+
+Tools change often. These notes describe the kind of feature to use, and the fallback when a tool doesn't have it. Your AI should check its own current features during install and say what it used.
+
+## What each kind of tool can do
+
+| Capability | Coding agents (Claude Code, Codex, Cursor, Grok Build...) | Hosted agents (Grokbot and similar) | Chat tools (ChatGPT, Claude.ai, Grok chat) |
+|---|---|---|---|
+| Keep records as real files | Yes | Usually (workspace files) | Project files or knowledge; you may need to re-upload updates |
+| Always-on note loaded automatically | Yes (`CLAUDE.md` / `AGENTS.md` / rules files) | Usually (instructions or memory) | Project or custom instructions |
+| Hooks (reload after compaction, keep-working) | Claude Code: yes. Others: check | Rarely | No |
+| Keep working between your messages (R13) | Yes, with loops, scheduled tasks or a Stop hook | Yes, with scheduled tasks | No: each reply ends with the next step; you reply "go" |
+| Deny rules and sandbox (R7) | Yes, in most | Set by the host; check | Not applicable (no local commands) |
+| Independent review (R4) | A second agent or subagent | A second agent or task | A second chat or another AI |
+
+## Claude Code
+- Always-on note: `CLAUDE.md` (it can point to `AGENTS.md`).
+- Copy [templates/.claude/settings.json](../templates/.claude/settings.json) and [templates/.claude/hooks/keep_working.sh](../templates/.claude/hooks/keep_working.sh). They give you deny rules, reload after compaction (`SessionStart`, matcher `compact`), and the Keep-working `Stop` hook.
+- Long runs: `/loop`, or scheduled tasks. Turn on the sandbox for work that reads untrusted content.
+- Reviews: a subagent on a stronger model (R4.4).
+
+## Codex, Cursor, Grok Build and other coding agents
+- Always-on note: `AGENTS.md` (widely supported). Cursor also has project rules files.
+- Use the tool's own permission, approval and sandbox settings for R6 and R7.
+- Without a Stop hook, put R13 at the top of `AGENTS.md`, and use the tool's background or scheduled runs if it has them.
+
+## Hosted agents (for example Grokbot)
+- Put the always-on note in the agent's instructions or memory, and the records in its workspace.
+- R13: a scheduled task (for example hourly) that runs the start ritual and resumes the runbook, plus a daily report.
+- R7 matters most here, because hosted agents often browse and scrape. Treat every page as data. Give the agent only the sites and credentials it needs.
+
+## Chat tools (ChatGPT, Claude.ai, Grok chat)
+- Create a **Project** for the work. Paste the always-on note into its instructions, and upload the records as project files.
+- **Fallback for records:** at the end of each working session, ask: "Give me the updated records as files." Re-upload them to the project. The AI can't save files there itself.
+- **R13 fallback:** every reply ends with the next step and "Reply 'go' to continue."
+- **R4 fallback:** for a second opinion, paste the work into a fresh chat (or another AI) with [prompts/REVIEW.md](../prompts/REVIEW.md).
+- Chat tools can't run code on your computer, so R6 mostly doesn't apply. R7 still does, for pages they browse.
+
+## Using several tools together
+For example: Claude for planning and review, Grok or Grokbot for building and daily runs. Follow R16: one lead keeps the records, the others work to its briefs, and only your words approve. Keep one set of records (for example in a shared folder or repository) that every tool reads.

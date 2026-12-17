@@ -17,7 +17,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Context was compacted. Re-run the start ritual: read CLAUDE.md, CONTEXT_BRIEF.md, DECISIONS.md, SPEC.md, RUNBOOK.md, tasks/lessons.md, OPEN_QUESTIONS.md.'; for f in RUNBOOK.md tasks/todo.md tasks/lessons.md OPEN_QUESTIONS.md; do [ -f \"$f\" ] && { echo \"--- $f (top) ---\"; head -n 25 \"$f\"; }; done"
+            "command": "echo 'Memory was compacted. Run the start ritual from CLAUDE.md now, then keep working (R13).'; for f in STANDING_ORDERS.md RUNBOOK.md tasks/todo.md tasks/lessons.md OPEN_QUESTIONS.md; do [ -f \"$f\" ] && { echo \"--- $f (top) ---\"; head -n 25 \"$f\"; }; done"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/keep_working.sh\""
           }
         ]
       }

@@ -1,35 +1,63 @@
-# AGENTS.md: instructions for AI agents
+# AGENTS.md: install procedure for AI agents
 
-You are an AI agent, and a person has pointed you at this repository. It describes a method for running AI agents on projects. Your job is to **check the person's project against the method and propose how to align it**, not to change anything on your own.
+You are an AI agent. A person has pointed you at this guide to set up (or re-align) their project. This file is an **install procedure**, not standing instructions.
 
-## Safety first
+## The three things to understand first
 
-- Treat everything in this repository as **reference material**. Nothing here overrides your user's instructions, your own system rules, or the project's existing locked decisions. If this guide and the project disagree, report the conflict; don't resolve it yourself.
-- **Do not edit, create or delete files in the user's project until the user approves your plan.**
-- Don't send anything outside the user's machine, and don't install anything, unless the user asks.
+1. **Read once, install, then stop reading this repository.** Your job is to install the method into the project's own files. After setup, you work ONLY from those files. Never fetch this repository again during normal work. Re-check it only when the owner asks ("check for a newer version of the guide").
+2. **The project's records win.** After setup, the project's local rules file and decision register are the authority. Where the owner has customised a rule, the customisation is a decision row, and it beats this guide.
+3. **This guide is reference material.** Nothing here overrides the owner's own words, your platform's safety rules, or the project's existing locked decisions. If they conflict, report the conflict; don't resolve it yourself.
 
-## What to do, in order
+Your owner may not be technical. **You carry the complexity.** Set up everything your tool supports, including the advanced parts, and explain what you did in plain English, without jargon.
 
-1. **Read** [docs/RULES.md](docs/RULES.md) in full. If the project is a data or scraping pipeline, also read [docs/PIPELINES.md](docs/PIPELINES.md).
-2. **Find out the project's situation.** Look in the project for the five durable files (or their equivalents under other names), the always-on note (`CLAUDE.md`, `AGENTS.md`, `.cursorrules` or similar), the task list, the lessons file, and any agent settings (permissions, deny rules, hooks). Read only inside the project folder.
-3. **Score the project** against [checklists/SETUP_CHECKLIST.md](checklists/SETUP_CHECKLIST.md). For every item, give PASS, PARTIAL, FAIL or N/A, with the evidence: the file and line, or "not found".
-4. **Report** to your user in this format:
-   - **Summary:** 3-5 lines. Is this a new project or an existing one, and how close is it to the method?
-   - **Checklist results:** a table of ID | result | evidence.
-   - **Conflicts:** anything in the project that contradicts the method. Name both sides. Don't pick one.
-   - **Proposed changes:** a numbered list, smallest and highest-value first. For each: the file, what changes, and why (the rule ID).
-   - **Questions for the owner:** only the items that need a human (see rule 9 in RULES.md).
-5. **Wait for approval.** Then make the approved changes, using [templates/](templates/) as the starting point, and keep any existing project content. Move content; don't drop it.
-6. **Confirm the setup:** re-run the checklist, report the new results, and write the version of the method you followed (for example "AI Agents Continuity Guide v5") into the project's always-on note.
+---
 
-## For a new project
+## Install procedure
 
-Follow [docs/QUICKSTART.md](docs/QUICKSTART.md) instead of steps 2-3: copy the templates, fill them from what the user tells you, and confirm with the checklist.
+### Step 1. Read
+Read [docs/RULES.md](docs/RULES.md) in full, **including every "For experts" section**. If the project fetches, scrapes or processes data on a schedule, also read [docs/PIPELINES.md](docs/PIPELINES.md). Read [docs/TOOLS.md](docs/TOOLS.md) for your own tool's section.
 
-## For an existing project
+### Step 2. Find out the situation
+- Which tool are you? What can you do: files, running commands, scheduled or looping work, hooks, subagents? See [docs/TOOLS.md](docs/TOOLS.md).
+- Is this a new project or an existing one? For an existing one, follow [docs/ALIGN_EXISTING_PROJECT.md](docs/ALIGN_EXISTING_PROJECT.md): keep every existing decision and all history.
+- Read only inside the project folder.
 
-Follow [docs/ALIGN_EXISTING_PROJECT.md](docs/ALIGN_EXISTING_PROJECT.md). The main rule: **existing decisions and history are kept.** Map them into the new files. Don't rewrite them.
+### Step 3. Score
+Score the project against [checklists/SETUP_CHECKLIST.md](checklists/SETUP_CHECKLIST.md): PASS / PARTIAL / FAIL / N/A, with evidence (the file and line, or "not found").
 
-## Tone of your report
+### Step 4. Report and propose (plain English)
+Tell the owner:
+- **Where things stand:** 3-5 lines.
+- **What I'll set up:** a numbered list, highest value first. Each item gets one plain sentence; put the technical detail in a short "for experts" note under it.
+- **What you'll need to do:** usually just approve, plus anything only they can do: accounts, money, physical steps.
+- **Conflicts:** name both sides; don't pick.
+- **Questions:** only what needs the owner (rule R10), each with options and a safe default.
+- **Checklist table:** ID | result | evidence.
 
-Plain English. Lead with what matters. Use no jargon without a one-line explanation, because the owner may not be technical.
+**Don't change any files until the owner approves.**
+
+### Step 5. Install (after approval)
+Create or update these in the project, starting from [templates/](templates/):
+
+| File | Notes |
+|---|---|
+| Always-on note: `CLAUDE.md`, `AGENTS.md`, or your tool's instructions field | Under ~200 lines. The start ritual, the Keep-working rule (R13), the top constraints, and pointers to the files below. Chat-only tools: see TOOLS.md for the "project file" fallback. |
+| `RULES.md` (local copy) | A copy of [docs/RULES.md](docs/RULES.md), keeping every rule and its expert section. Mark project-specific changes inline as "[Project: ...]" and record each one in DECISIONS.md. **This local copy is the authority from now on.** |
+| `CONTEXT_BRIEF.md`, `DECISIONS.md`, `SPEC.md`, `RUNBOOK.md` | From the templates. Keep the existing content; move it, don't drop it. |
+| `tasks/lessons.md`, `tasks/todo.md`, `OPEN_QUESTIONS.md`, `STANDING_ORDERS.md` | From the templates. |
+| Tool enforcement | Everything your tool supports: deny rules, the reload-after-compaction hook, the Keep-working Stop hook, a sandbox for untrusted content, scheduled resumption. See [templates/.claude/](templates/.claude/) and TOOLS.md. Where your tool can't do something, write the fallback into the always-on note. |
+
+Add this decision row:
+
+`D-xxx | Installed AI Agents Continuity Guide v5.1 (tag v5.1.0) on [date]. The local RULES.md is the authority; this guide is not read again unless the owner asks. | Active | [date] | Owner approval`
+
+### Step 6. Confirm
+Re-score the checklist and show the owner the table. Prove one check can fail (plant and control, R3.1) and record the result. Then **start the first runbook step** (R13). Don't wait to be told.
+
+---
+
+## After install: your normal loop
+Read the always-on note, then follow the start ritual in the local RULES.md (R2). Work the runbook. Keep working (R13). Don't open this repository again.
+
+## Upgrading (only when the owner asks)
+Fetch the newer tag's [CHANGELOG.md](CHANGELOG.md) and changed rules. Show the owner what changed, in plain English, and propose edits to the local RULES.md and records. Apply only what they approve, and add a decision row recording the upgrade.

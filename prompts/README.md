@@ -1,10 +1,12 @@
 # Prompts
 
-Copy-paste prompts. Replace anything in [brackets].
+Copy and paste. Replace anything in [brackets].
 
-| Prompt | Use it when |
+| Prompt | When |
 |---|---|
-| [ALIGN_PROJECT.md](ALIGN_PROJECT.md) | An agent should check a project (new or existing) against the method |
-| [NEW_PROJECT.md](NEW_PROJECT.md) | Starting a project from scratch |
-| [CONFIRM_SETUP.md](CONFIRM_SETUP.md) | Re-checking a project already aligned, or after a new lead agent takes over |
-| [STRATEGY_CHAT.md](STRATEGY_CHAT.md) | A planning chat (not a coding agent) will direct other agents |
+| [SETUP.md](SETUP.md) | Set up a new or existing project (the main one) |
+| [RESUME.md](RESUME.md) | The AI stopped working when it shouldn't have |
+| [CONFIRM_SETUP.md](CONFIRM_SETUP.md) | After a new AI or session takes over, or to re-check the setup |
+| [REVIEW.md](REVIEW.md) | Get a second opinion from another chat or AI |
+| [STRATEGY_CHAT.md](STRATEGY_CHAT.md) | A planning chat that directs other AIs |
+| [CHECK_FOR_UPDATE.md](CHECK_FOR_UPDATE.md) | Check for a newer version of this guide (only when you choose) |

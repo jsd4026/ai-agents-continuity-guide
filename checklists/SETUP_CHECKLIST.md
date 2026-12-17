@@ -1,63 +1,71 @@
-# Setup checklist
+# Setup checklist (v5.1)
 
-An agent scores a project against these items. Give each one **PASS / PARTIAL / FAIL / N/A**, with evidence: the file and line, or "not found". Copy the table into your report.
+Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, with evidence (the file and line, or "not found"). Each item has a plain question; the rule ID points to the expert detail in [RULES.md](../docs/RULES.md).
 
-## Files (R1)
+**Aligned** means no FAIL on C1-C34 (C35-C38 too for data or scraping tools), and every PARTIAL is in the runbook with an owner.
 
-| ID | Check |
-|---|---|
-| C1 | An always-on note exists (`CLAUDE.md`, `AGENTS.md` or equivalent), under ~200 lines, naming the method version and pointing to the files below. |
-| C2 | A context brief exists, holds current state only (no history), and is under ~15 pages. |
-| C3 | A decision register exists, one row per decision, with ID, rule, Active/Superseded status, date and source. |
-| C4 | A spec exists: numbered requirements, each with a pass/fail test, plus non-negotiable constraints and an out-of-scope list. |
-| C5 | There is exactly one runbook or plan, with step IDs, owners and an evidence column. No competing plan elsewhere. |
-| C6 | A lessons file exists and has been written to since the last correction or miss. |
-| C7 | Old history is frozen and marked "not read by default". |
+## Records and memory
+| ID | Plain question | Rule |
+|---|---|---|
+| C1 | Is there an always-on note the AI reads automatically, short (under ~200 lines), with the start ritual and the keep-working rule? | R1.6, R2.1, R13 |
+| C2 | Is there a local RULES.md, installed from a named guide version, with project changes marked and recorded as decisions? | R1.7, R2.7 |
+| C3 | Is there a context brief with today's state only (no history)? | R1.1 |
+| C4 | Is there a decision list with ID, rule, Active/Superseded, date and source? | R1.2 |
+| C5 | Does every requirement have a pass/fail test, and is there an out-of-scope list? | R1.3 |
+| C6 | Is there exactly ONE plan (runbook), with an owner, a status and a proof column for each step? | R1.4 |
+| C7 | Is there a lessons file that's actually being used? | R1.5 |
+| C8 | Are your standing orders (budget, deadline, "keep going until") in a file? | R1.8 |
+| C9 | Does the AI get the records back after a memory reset (a hook, or the fallback written into the note)? | R2.2 |
+| C10 | Does the project record the guide version it was set up from, and say the guide isn't read again unless you ask? | R2.7 |
 
-## Start and continuity (R2)
+## Proof and checking
+| ID | Plain question | Rule |
+|---|---|---|
+| C11 | Do finished steps have proof written beside them? | R3.8 |
+| C12 | Have the important tests been shown to FAIL when something is deliberately broken (plant and control)? | R3.1 |
+| C13 | Are tests for AI-written code written or checked by someone other than the writer? | R3.2 |
+| C14 | Is there a set of known right answers for the main outputs (or N/A, with a reason)? | R3.3 |
+| C15 | Are "zero" or empty results treated as alarms where they could hide a failure? | R3.4 |
+| C16 | Is each item tracked as code-complete, dev-verified and real-proven, with only real-proven counting for release? | R14 |
+| C17 | Are records updated in the same change as the work, and are out-of-date documents treated as a real problem? | R15 |
 
-| ID | Check |
-|---|---|
-| C8 | The always-on note tells the agent to run the start ritual (read, summarise, next three steps, open items). |
-| C9 | A reload hook or equivalent brings the files back after context compaction. |
-| C10 | The owner's standing rulings live in files or memory that load automatically, not only in chat. |
-| C11 | Recent finished steps have evidence recorded beside them. |
+## Review and agents
+| ID | Plain question | Rule |
+|---|---|---|
+| C18 | Is work reviewed by a different AI or person, with proof for each problem found? | R4.1 |
+| C19 | Are AI tasks briefed as clear, named tasks (never "make it pass")? | R4.2, R4.3 |
+| C20 | Is it written down which AI model does which kind of job? | R4.4 |
+| C21 | If several AIs work together: is there one lead and one set of records, with only your words counting as approval? | R16, R11.3 |
 
-## Correctness and review (R3, R4)
+## Keep working
+| ID | Plain question | Rule |
+|---|---|---|
+| C22 | Does the AI go back to the plan after a side question, and check the plan before ending every reply? | R13.1 |
+| C23 | Is keep-working enforced where the tool allows (a Stop hook, a loop or a scheduled task), and is the fallback written where it doesn't? | R13.4-R13.7 |
+| C24 | Does every reply end with a status line: running, next, needed? | R13.3 |
 
-| ID | Check |
-|---|---|
-| C12 | At least the high-risk checks have a recorded plant (must FAIL) and control (must PASS). |
-| C13 | A known-answer set exists for the main outputs, or N/A with a reason. |
-| C14 | Empty or zero results are treated as alarms where they could hide a failure. |
-| C15 | Code is reviewed by an agent or person other than its writer, and findings cite evidence. |
-| C16 | Builder briefs name the task, its requirement IDs and tests, and the files it may touch. No "make it pass" goals. |
+## Safety
+| ID | Plain question | Rule |
+|---|---|---|
+| C25 | Are dangerous commands blocked by deny rules (mass delete, force-push, history rewrite, disk erase)? | R7.4, R8.6 |
+| C26 | Are check exceptions exact single lines, never whole files without your approval? | R5.2 |
+| C27 | Is the AI told to stay inside the project and stop only what it started? | R6.1, R6.5 |
+| C28 | Are AIs that read web pages or outside files told to treat them as information, never orders, with least access and a sandbox where possible? | R7 |
+| C29 | Are passwords and keys kept out of code, chat, logs and links? | R8.5 |
+| C30 | Is there a known-good copy (a tag or backup) and a way to undo each change? | R8.6 |
+| C31 | Do security-weakening changes need your informed yes, clearly labelled? | R9 |
 
-## Safety and containment (R5, R6, R7)
+## Owner and operations
+| ID | Plain question | Rule |
+|---|---|---|
+| C32 | Do questions come to you in one daily list, each with a ready answer and a safe default? | R10.3 |
+| C33 | Are legal questions logged for you, never answered by the AI as fact, and are marketing claims checked against a banned list? | R10.5 |
+| C34 | Is there a postmortem habit for misses, and are dependencies pinned with their sources recorded? | R8.1, R8.4 |
 
-| ID | Check |
-|---|---|
-| C17 | Deny rules or equivalent block destructive commands (mass delete, force-push, history rewrite, disk erase). |
-| C18 | Scanner and check exceptions are exact-line, with reasons. No whole-file exemptions without the owner's approval. |
-| C19 | Agents that read web pages or untrusted files run with least privilege, ideally sandboxed, and treat that content as data. |
-| C20 | Agents are told to stay inside the project folder and stop only processes they started. |
-| C21 | Secrets are kept out of code, chat, logs and URLs. |
-
-## Owner and operations (R8, R10, R11)
-
-| ID | Check |
-|---|---|
-| C22 | Owner questions are batched (daily), each with options, a paste-in answer and a safe default. |
-| C23 | A postmortem template or practice exists for silent misses and failures. |
-| C24 | Dependencies are pinned, and their sources recorded. |
-
-## Pipelines only (PIPELINES.md)
-
-| ID | Check |
-|---|---|
-| C25 | Every run checks freshness, volume against a baseline, field fill rates, a structure fingerprint, and block pages. |
-| C26 | Every run includes at least one known-match control per source; the full golden set runs weekly and on code changes. |
-| C27 | Unclassifiable records go to a review list; missed runs are reported as MISSED. |
-| C28 | Personal data in raw captures has a recorded storage, access and deletion rule. |
-
-**Aligned** means no FAIL on C1-C24 (and C25-C28 for pipelines), with every PARTIAL in the runbook with an owner.
+## Data and scraping tools only
+| ID | Plain question | Rule |
+|---|---|---|
+| C35 | Does every run check freshness, volume, field fill, page layout and block pages, per source? | PIPELINES P1 |
+| C36 | Does every run include a known-match control per source, plus a weekly golden set? | P2 |
+| C37 | Do unclassifiable records go to review, and are missed runs reported as MISSED? | P3 |
+| C38 | Is there a rule for where captured personal data is stored, who sees it, and when it's deleted? | P4 |
