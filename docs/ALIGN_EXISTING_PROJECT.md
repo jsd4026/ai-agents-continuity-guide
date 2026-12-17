@@ -9,7 +9,7 @@ Most projects already have some of this, under other names. Aligning means **map
 - **Don't rename what works.** If the project already has a `docs/requirements.md` that does the job of `SPEC.md`, point the always-on note at it rather than duplicating it.
 - **One plan.** If there are several plans (a backlog, a todo file, a plan in chat), merge them into one runbook and retire the others with a pointer.
 - **Smallest useful change first.** Usually that's the always-on note (with the start ritual and the keep-working rule), the decision register and the local RULES.md.
-- **Install, then stand alone.** After alignment, the project's local RULES.md and records are the authority. The guide isn't read again unless the owner asks.
+- **Install, then stand alone.** After alignment, the order of authority is the owner's own words, then the decision register (`DECISIONS.md` or the project's equivalent), then the local `RULES.md`, then this guide. The guide isn't read again unless the owner asks.
 
 ## Steps
 
@@ -17,7 +17,7 @@ Most projects already have some of this, under other names. Aligning means **map
 2. **Score:** run [checklists/SETUP_CHECKLIST.md](../checklists/SETUP_CHECKLIST.md) and record the evidence.
 3. **Map:** make a table of method file | existing file | action (keep / point to / create / merge).
 4. **Propose:** a numbered change list, highest value first, with the rule ID for each. Owner approves.
-5. **Apply:** make the approved changes, install the local RULES.md, and record the install as a decision row ("Installed AI Agents Continuity Guide v5.1, tag v5.1.2").
+5. **Apply:** make the approved changes, install the local RULES.md, and record the install as a decision row ("Installed AI Agents Continuity Guide v5.1, tag v5.1.3").
 6. **Confirm:** re-run the checklist and record the results in the runbook.
 7. **Prove one check:** pick the highest-risk existing test and show it can fail (plant and control). Many existing tests can't; that's normal, and finding them is the point.
 

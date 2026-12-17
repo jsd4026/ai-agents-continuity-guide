@@ -16,6 +16,12 @@ Tools change often. These notes describe the kind of feature to use, and the fal
 ## Claude Code
 - Always-on note: `CLAUDE.md` (it can point to `AGENTS.md`).
 - Copy [templates/.claude/settings.json](../templates/.claude/settings.json) and [templates/.claude/hooks/keep_working.sh](../templates/.claude/hooks/keep_working.sh). They give you deny rules, reload after compaction (`SessionStart`, matcher `compact`), and the Keep-working `Stop` hook.
+- **Existing projects with their own file names:** the hook reads three optional settings, written in front of the hook command in `settings.json`:
+  - `KEEP_WORKING_PLAN`: the plan file (default `RUNBOOK.md`);
+  - `KEEP_WORKING_READY`: a pattern that matches a ready step (default: a table cell reading `NEXT`);
+  - `KEEP_WORKING_ORDERS`: the standing-orders file checked for `Status: PAUSED` (default `STANDING_ORDERS.md`).
+
+  Example command: `KEEP_WORKING_PLAN=BACKLOG.md KEEP_WORKING_READY='[|] *TODO *[|]' sh "$CLAUDE_PROJECT_DIR/.claude/hooks/keep_working.sh"`. Test it after setup (AGENTS.md Step 5). If the plan file is missing, the hook does nothing, so a wrong name fails quietly; the test is what catches that.
 - Long runs: `/loop`, or scheduled tasks. Turn on the sandbox for work that reads untrusted content.
 - Reviews: a subagent on a stronger model (R4.4).
 

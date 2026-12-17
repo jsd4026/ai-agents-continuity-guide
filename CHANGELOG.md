@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.1.3: 2026-12-17
+Fits large existing projects better. New projects set up from the templates behave exactly as before.
+- **One order of authority:** the owner's own words, then the decision register, then the local RULES.md, then the guide. Previously two places named different authorities.
+- **Install download goes outside the project** (a new temporary folder), so a project's own scans and commits never see it.
+- **Keep-working hook:** optional settings for the plan file, the ready-status pattern and the standing-orders file, for projects with their own names. Setup must test that the hook fires on the real plan.
+
 ## v5.1.2: 2026-12-17
 Changes from an independent review:
 - **Chat tools:** an honest reliability limit and a step-by-step chat-only path (TOOLS.md).

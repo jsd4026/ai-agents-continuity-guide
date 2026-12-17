@@ -1,4 +1,4 @@
-# The rules (v5.1.2)
+# The rules (v5.1.3)
 
 Sixteen rules. Each one gives:
 - **the rule** in plain words;
@@ -26,7 +26,7 @@ Every rule applies to every project. The plain wording is the same rule as the e
 - **R1.4 Runbook** (`RUNBOOK.md`): the single plan. Step IDs, owner, dependencies, definition of done, status (DONE/NEXT/WAIT/LATER), and an evidence column. No second plan anywhere.
 - **R1.5 Lessons** (`tasks/lessons.md`): one line per correction, refusal or miss, plus postmortems (R8).
 - **R1.6 Always-on note** (`CLAUDE.md`/`AGENTS.md`/tool instructions): under ~200 lines, loaded automatically. Start ritual, R13, top constraints, pointers.
-- **R1.7 Local rules** (`RULES.md`): the installed copy of these rules, with project customisations marked inline and recorded as decisions. It is the authority after install.
+- **R1.7 Local rules** (`RULES.md`): the installed copy of these rules, with project customisations marked inline and recorded as decisions. After install it replaces the guide. Order of authority: the owner's own words, then the decision register (`DECISIONS.md` or the project's equivalent), then the local `RULES.md`, then this guide.
 - **R1.8 Standing orders** (`STANDING_ORDERS.md`): the owner's long-running instructions (scope, budget, deadlines, "keep going until X"), in the owner's own words, with dates.
 - **R1.9 Current batch** (`tasks/todo.md`, optional): a copy of the current runbook steps only.
 - **R1.10 Frozen history:** old logs and chats are kept but not read by default.
@@ -50,7 +50,7 @@ Every rule applies to every project. The plain wording is the same rule as the e
 - **R2.4 Rulings load automatically:** standing rulings live in the register, the always-on note or the agent's auto-memory. After any change of lead agent, it lists the Active rulings it is applying, and they're checked against the register.
 - **R2.5 Handoff:** update the records, write a 5-10 line handoff note, and freeze the old chat.
 - **R2.6 Stale records:** if they've stopped being updated, stop, bring them current, then continue.
-- **R2.7 Install once:** the guide is an installer. After install, the local `RULES.md` is the authority. The guide is re-read only on an owner-requested upgrade, by pinned tag, and changes go in only with owner approval and a decision row.
+- **R2.7 Install once:** the guide is an installer. After install, the local `RULES.md` replaces the guide (order of authority in R1.7). The guide is re-read only on an owner-requested upgrade, by pinned tag, and changes go in only with owner approval and a decision row.
 </details>
 
 ## R3. Prove it works, and prove the test can catch a mistake

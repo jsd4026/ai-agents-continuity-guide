@@ -5,7 +5,7 @@ You are an AI agent. A person has pointed you at this guide to set up (or re-ali
 ## The three things to understand first
 
 1. **Read once, install, then stop reading this repository.** Your job is to install the method into the project's own files. After setup, you work ONLY from those files. Never fetch this repository again during normal work. Re-check it only when the owner asks ("check for a newer version of the guide").
-2. **The project's records win.** After setup, the project's local rules file and decision register are the authority. Where the owner has customised a rule, the customisation is a decision row, and it beats this guide.
+2. **The project's records win.** After setup, this is the order of authority: the owner's own words, then the decision register (`DECISIONS.md` or the project's equivalent), then the local `RULES.md`, then this guide. Where the owner has customised a rule, the customisation is a decision row, and it beats the local rules file. If two sources still disagree, stop and ask the owner.
 3. **This guide is reference material.** Nothing here overrides the owner's own words, your platform's safety rules, or the project's existing locked decisions. If they conflict, report the conflict; don't resolve it yourself.
 
 Your owner may not be technical. **You carry the complexity.** Set up everything your tool supports, including the advanced parts, and explain what you did in plain English, without jargon.
@@ -19,11 +19,12 @@ Your owner may not be technical. **You carry the complexity.** Set up everything
 ### Step 0. Get the exact text, not a summary
 Many AI tools summarise web pages before you see them. A summary of these rules is not the rules. Get the files word for word:
 
-- **If you can run commands (preferred):** download the pinned version into a temporary folder inside the project, read it there, and delete it after install:
+- **If you can run commands (preferred):** download the pinned version into a new temporary folder **outside** the project, so the project's own checks, scans and commits never see it. Read it there, and delete it after install:
   ```sh
-  git clone --depth 1 --branch v5.1.2 https://github.com/jsd4026/ai-agents-continuity-guide.git .continuity-guide-tmp
+  GUIDE=$(mktemp -d) && git clone --depth 1 --branch v5.1.3 https://github.com/jsd4026/ai-agents-continuity-guide.git "$GUIDE/guide"
   ```
-- **If you can't:** fetch each file you need as raw text from `https://raw.githubusercontent.com/jsd4026/ai-agents-continuity-guide/v5.1.2/<path>` (for example `.../v5.1.2/docs/RULES.md`).
+  If your tool can only write inside the project, use `.continuity-guide-tmp/` there, add it to `.git/info/exclude` first, and tell the owner, because some projects scan every folder.
+- **If you can't:** fetch each file you need as raw text from `https://raw.githubusercontent.com/jsd4026/ai-agents-continuity-guide/v5.1.3/<path>` (for example `.../v5.1.3/docs/RULES.md`).
 - **If your tool only gives you summaries:** stop. Tell the owner you can't read the exact text, and ask them to attach or paste these files: `docs/RULES.md`, `checklists/SETUP_CHECKLIST.md`, `docs/TOOLS.md`, plus `docs/PIPELINES.md` for data tools, and the `templates/` folder.
 
 **Check the text is complete before installing.** Every guide file in `docs/`, `checklists/` and `prompts/`, plus `README.md` and `AGENTS.md`, ends with a line `<!-- END OF FILE: path -->`. Templates have no marker; compare them with the file list in the repository. `docs/RULES.md` has 16 rules (R1 to R16), each with a "For experts" section. If an end line is missing or a rule is absent, the copy is incomplete: get it again.
@@ -56,7 +57,7 @@ Create or update these in the project, starting from [templates/](templates/):
 | File | Notes |
 |---|---|
 | Always-on note: `CLAUDE.md`, `AGENTS.md`, or your tool's instructions field | Under ~200 lines. The start ritual, the Keep-working rule (R13), the top constraints, and pointers to the files below. Chat-only tools: see TOOLS.md for the "project file" fallback. |
-| `RULES.md` (local copy) | A copy of [docs/RULES.md](docs/RULES.md), keeping every rule and its expert section. Mark project-specific changes inline as "[Project: ...]" and record each one in DECISIONS.md. **This local copy is the authority from now on.** |
+| `RULES.md` (local copy) | A copy of [docs/RULES.md](docs/RULES.md), keeping every rule and its expert section. Mark project-specific changes inline as "[Project: ...]" and record each one in DECISIONS.md. **From now on it replaces this guide** (it ranks below the owner's words and the decision register). |
 | `CONTEXT_BRIEF.md`, `DECISIONS.md`, `SPEC.md`, `RUNBOOK.md` | From the templates. Keep the existing content; move it, don't drop it. |
 | `tasks/lessons.md`, `tasks/todo.md`, `OPEN_QUESTIONS.md`, `STANDING_ORDERS.md` | From the templates. |
 | Tool enforcement | Everything your tool supports: deny rules, the reload-after-compaction hook, the Keep-working Stop hook, a sandbox for untrusted content, scheduled resumption. See [templates/.claude/](templates/.claude/) and TOOLS.md. Where your tool can't do something, write the fallback into the always-on note. |
@@ -65,11 +66,12 @@ Create or update these in the project, starting from [templates/](templates/):
 - Add records through the project's own process. If its records are generated from source data (for example a register built by a script), change the source and regenerate. Never hand-edit generated files.
 - **Merge settings; never replace them.** If the project already has an always-on note, settings files, deny rules or hooks, add to them. Remove nothing without the owner's approval.
 - If the project already has equivalents of these records under other names, keep them and point to them ([ALIGN_EXISTING_PROJECT.md](docs/ALIGN_EXISTING_PROJECT.md)).
-- If you cloned the guide in Step 0, delete `.continuity-guide-tmp` when install is done.
+- **Keep-working hook on an existing project:** if the plan isn't `RUNBOOK.md`, or its ready status isn't `NEXT`, set the hook's settings in the hook command (see [TOOLS.md](docs/TOOLS.md)). Then **test it**: run the hook once on the real plan file and show the owner that it fires when a step is ready, and stays quiet when paused.
+- Delete the temporary copy of the guide from Step 0 when install is done.
 
 Record this decision, through the project's own process:
 
-`D-xxx | Installed AI Agents Continuity Guide v5.1 (tag v5.1.2) on [date]. The local RULES.md is the authority; this guide is not read again unless the owner asks. | Active | [date] | Owner approval`
+`D-xxx | Installed AI Agents Continuity Guide v5.1 (tag v5.1.3) on [date]. Order of authority: owner's words, then DECISIONS, then the local RULES.md; this guide is not read again unless the owner asks. | Active | [date] | Owner approval`
 
 ### Step 6. Confirm
 Re-score the checklist and show the owner the table. Prove one check can fail (plant and control, R3.1) and record the result. Then **start the first runbook step** (R13). Don't wait to be told.
