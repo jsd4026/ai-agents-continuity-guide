@@ -9,7 +9,7 @@ You don't need to understand the technical parts. Your AI sets them up and expla
 | 3 | **Answer the daily question list** (`OPEN_QUESTIONS.md`). Each question has a ready answer to paste back. | Once a day | 5-10 minutes |
 | 4 | **Look for proof.** Every "done" step should have a proof line beside it. No proof means not done. Ask "show me the proof". | When the AI reports | 2 minutes |
 | 5 | **Do the real-world check** when asked: try it on the real device, website or data (R14) | When the AI schedules one | Usually under an hour |
-| 6 | **Set your standing orders**: budget, deadline, "keep going until X", anything off-limits | At the start; update any time | 5 minutes |
+| 6 | **Set your standing orders**: budget, deadline, "keep going until X", anything off-limits. Say it plainly, for example "keep working until Friday 8 a.m. or 90% of my credits". | At the start; update any time | 5 minutes |
 | 7 | **Keep a backup** you can go back to. Your AI sets it up; you confirm where it is. | At setup | 5 minutes |
 
 ## Things only you should ever do

@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.1.4: 2026-12-17
+Keep working, made dependable for long runs.
+- **The owner's keep-going order is enforced:** "keep working until X" is recorded in STANDING_ORDERS.md with a `Keep going until:` line and a `Budget:` line. The hook keeps the session going until then, and stop or pause always wins.
+- **Stronger hook:** up to 5 continuations in a row by default (previously 1); the owner's message resets the count (new `UserPromptSubmit` reset); a high runaway backstop under an order; a RUNNING status for steps waiting on background jobs.
+- **"Run it unattended" recipe** for Claude Code (with `/loop`) in TOOLS.md.
+
 ## v5.1.3: 2026-12-17
 Fits large existing projects better. New projects set up from the templates behave exactly as before.
 - **One order of authority:** the owner's own words, then the decision register, then the local RULES.md, then the guide. Previously two places named different authorities.

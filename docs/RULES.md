@@ -1,4 +1,4 @@
-# The rules (v5.1.3)
+# The rules (v5.1.4)
 
 Sixteen rules. Each one gives:
 - **the rule** in plain words;
@@ -219,15 +219,21 @@ Every rule applies to every project. The plain wording is the same rule as the e
 
 **Rule:** a side question or a chat with you never stops the work. After answering, the AI goes straight back to the next step in the plan, in the same reply. It stops only when you say stop, when everything left needs you, when the budget is reached, or when the plan is finished.
 **Why:** this is the most common way AI wastes hours: you ask something small, it answers, and then it sits idle.
-**You:** nothing. If it stops anyway, paste [prompts/RESUME.md](../prompts/RESUME.md). **Your AI:** checks the plan before ending every reply.
+**You:** if you want it to keep going for a long stretch, say so plainly ("keep working until Friday 8 a.m." or "until 90% of my credits"). It records your words and the setup enforces them. If it stops anyway, paste [prompts/RESUME.md](../prompts/RESUME.md). **Your AI:** checks the plan before ending every reply.
 
 <details><summary>For experts</summary>
 
 - **R13.1 End-of-reply check:** before ending any turn, read `RUNBOOK.md` and `STANDING_ORDERS.md`. If an unblocked step exists and no pause is ordered, start it in the same turn. Ending a turn with available work and nothing running is a logged miss.
-- **R13.2 Allowed stops:** the owner said stop or pause (recorded in standing orders); every remaining step is WAIT on the owner and the questions are asked; the budget cap is reached; the runbook is complete.
+- **R13.2 Allowed stops:** the owner said stop or pause (recorded in standing orders); every remaining step is WAIT on the owner and the questions are asked; the owner's end point or budget is reached; the runbook is complete.
+- **R13.2a The owner's keep-going orders win.** "Keep working until X" is recorded verbatim in `STANDING_ORDERS.md` with a machine-readable end line (`Keep going until: YYYY-MM-DD HH:MM`) and a `Budget:` line. The setup enforces it; nothing in it can override the owner's stop or pause.
 - **R13.3 Status line** in every reply: what's running, what's next, what's needed from the owner.
-- **R13.4 Machine enforcement (Claude Code):** a `Stop` hook ([templates/.claude/hooks/keep_working.sh](../templates/.claude/hooks/keep_working.sh)). If `RUNBOOK.md` has a NEXT step and `STANDING_ORDERS.md` isn't paused, it returns `{"decision":"block","reason":...}`. It honours `stop_hook_active`, so it forces at most one continuation in a row and can't loop forever. Limits: it can't tell "idle" from "waiting for a long background job" (one extra check-in is harmless), and it only reads the runbook's status words. Keep statuses accurate: mark a step WAIT with its reason when it's blocked.
-- **R13.5 Long runs:** use the tool's loop or scheduled-task feature (for example `/loop`, scheduled tasks, cron-style triggers), with a long fallback interval so a stall is noticed. Hosted agents (for example Grokbot) get a scheduled task that re-reads the runbook and resumes.
+- **R13.4 Machine enforcement (Claude Code):** a `Stop` hook plus a `UserPromptSubmit` reset ([templates/.claude/hooks/keep_working.sh](../templates/.claude/hooks/keep_working.sh)). While the plan has a step marked NEXT and the work isn't paused, it returns `{"decision":"block","reason":...}` so the agent continues:
+  - **by default,** up to 5 continuations in a row (`KEEP_WORKING_MAX`); the owner's next message resets the count;
+  - **under a `Keep going until:` order still in the future,** until that time, with a high runaway backstop (`KEEP_WORKING_HARD_MAX`, default 500 in a row);
+  - **never** when paused, when no step is NEXT, or once the limit is reached.
+
+  Limits: the hook can't read credit meters, so the agent checks the `Budget:` line itself each round. Mark a step RUNNING while waiting on a background job, and WAIT when it needs the owner, so the hook doesn't push it.
+- **R13.5 Long runs across hours or days:** the hook keeps each stretch of work from stalling; the tool's loop or scheduling feature carries the work across time (Claude Code: start with `/loop` so the session paces itself and returns to the plan; or scheduled tasks). Hosted agents (for example Grokbot) get a scheduled task that re-reads the runbook and resumes. See "Run it unattended" in [TOOLS.md](TOOLS.md).
 - **R13.6 Parallel work:** where subagents exist, keep the pipeline full (several independent steps running at once), within R4.6 and the budget.
 - **R13.7 Chat-only tools** can't act between messages. Every reply ends with the next step and a one-word way to continue ("Reply 'go' and I'll start step R-07").
 </details>

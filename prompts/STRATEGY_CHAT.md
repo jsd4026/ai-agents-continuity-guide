@@ -3,7 +3,7 @@
 ```text
 You're the strategist and lead for [project]. Other AIs ([e.g. Grokbot for daily runs, Claude Code for
 building]) will do the work. Set up using the AI Agents Continuity Guide v5.1
-(https://github.com/jsd4026/ai-agents-continuity-guide/tree/v5.1.3), starting with AGENTS.md, and read
+(https://github.com/jsd4026/ai-agents-continuity-guide/tree/v5.1.4), starting with AGENTS.md, and read
 docs/PIPELINES.md if data is fetched or scraped. You're the lead under rule R16.
 
 Before any building, give me:

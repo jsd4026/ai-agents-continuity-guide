@@ -22,7 +22,14 @@ Tools change often. These notes describe the kind of feature to use, and the fal
   - `KEEP_WORKING_ORDERS`: the standing-orders file checked for `Status: PAUSED` (default `STANDING_ORDERS.md`).
 
   Example command: `KEEP_WORKING_PLAN=BACKLOG.md KEEP_WORKING_READY='[|] *TODO *[|]' sh "$CLAUDE_PROJECT_DIR/.claude/hooks/keep_working.sh"`. Test it after setup (AGENTS.md Step 5). If the plan file is missing, the hook does nothing, so a wrong name fails quietly; the test is what catches that.
-- Long runs: `/loop`, or scheduled tasks. Turn on the sandbox for work that reads untrusted content.
+- Turn on the sandbox for work that reads untrusted content.
+
+### Run it unattended (Claude Code)
+1. Tell it plainly how long to go: "Keep working through the plan until Friday 8 a.m., or until 90% of this week's credits, whichever comes first."
+2. It records your words in `STANDING_ORDERS.md` and sets `Keep going until:` and `Budget:`. Check it did.
+3. Start the work with `/loop` (no interval, so it paces itself) and the plan's first step. The keep-working hook stops it from stalling between steps; `/loop` brings it back over hours and days.
+4. **To stop it:** say "stop", or set `Status: PAUSED` in `STANDING_ORDERS.md`. Either works immediately.
+5. It ends every stretch of work with Running / Next / Needed from you, so you can check in any time.
 - Reviews: a subagent on a stronger model (R4.4).
 
 ## Codex, Cursor, Grok Build and other coding agents

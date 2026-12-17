@@ -1,27 +1,59 @@
 #!/bin/sh
-# Keep-working Stop hook (AI Agents Continuity Guide, rule R13.4).
-# When the agent tries to end its turn, this checks the plan file. If a step is marked ready and the
-# standing orders don't say "Status: PAUSED", it tells the agent to continue instead of stopping.
-# It honours stop_hook_active, so it never forces more than one continuation in a row (no infinite loop).
+# Keep-working hook (AI Agents Continuity Guide, rule R13.4).
+#
+# As a Stop hook: when the agent tries to end its turn while the plan has a step marked ready, it tells
+# the agent to continue instead of stopping.
+#   - Default: at most KEEP_WORKING_MAX continuations in a row (default 5), then it lets the agent stop.
+#   - Owner's standing order: if STANDING_ORDERS.md has a line "Keep going until: YYYY-MM-DD HH:MM"
+#     (local time) that is still in the future, it keeps the agent going until then, up to
+#     KEEP_WORKING_HARD_MAX continuations in a row (default 500) as a runaway backstop.
+#   - Never pushes when STANDING_ORDERS.md says "Status: PAUSED", or when no step is marked ready.
+#     While waiting on a long background job, mark that step RUNNING (not NEXT) so it isn't pushed.
+# As a UserPromptSubmit hook, run with the argument "reset": the owner's message resets the count.
+#
 # Optional settings (defaults suit a new project set up from the templates):
-#   KEEP_WORKING_PLAN    plan file            (default RUNBOOK.md)
-#   KEEP_WORKING_READY   grep -E pattern for a ready step (default: a table cell reading NEXT)
-#   KEEP_WORKING_ORDERS  standing-orders file (default STANDING_ORDERS.md)
+#   KEEP_WORKING_PLAN      plan file                (default RUNBOOK.md)
+#   KEEP_WORKING_READY     grep -E pattern for a ready step (default: a table cell reading NEXT)
+#   KEEP_WORKING_ORDERS    standing-orders file     (default STANDING_ORDERS.md)
+#   KEEP_WORKING_MAX       default continuations in a row (default 5)
+#   KEEP_WORKING_HARD_MAX  ceiling under a "Keep going until" order (default 500)
 PLAN="${KEEP_WORKING_PLAN:-RUNBOOK.md}"
 READY="${KEEP_WORKING_READY:-\|[[:space:]]*NEXT([[:space:]]|\||$)}"
 ORDERS="${KEEP_WORKING_ORDERS:-STANDING_ORDERS.md}"
+MAX="${KEEP_WORKING_MAX:-5}"
+HARD_MAX="${KEEP_WORKING_HARD_MAX:-500}"
+
 input=$(cat)
 if command -v jq >/dev/null 2>&1; then
-  active=$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)
-  [ "$active" = "true" ] && exit 0
+  sid=$(printf '%s' "$input" | jq -r '.session_id // "default"' 2>/dev/null)
 else
-  # Fallback without jq: tolerate any spacing around the colon.
-  printf '%s' "$input" | grep -Eq '"stop_hook_active"[[:space:]]*:[[:space:]]*true' && exit 0
+  sid=$(printf '%s' "$input" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
 fi
+sid=$(printf '%s' "${sid:-default}" | tr -cd 'A-Za-z0-9_-')
+COUNT_FILE="${TMPDIR:-/tmp}/keep_working_${sid:-default}"
+
+if [ "$1" = "reset" ]; then rm -f "$COUNT_FILE"; exit 0; fi
+
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 [ -f "$PLAN" ] || exit 0
 if [ -f "$ORDERS" ] && grep -qi 'Status: *PAUSED' "$ORDERS"; then exit 0; fi
-if grep -Eq "$READY" "$PLAN"; then
-  printf '{"decision":"block","reason":"Keep working (R13): %s has a step ready to start. Start it now, or mark it waiting with the reason. End your reply with Running / Next / Needed from you."}\n' "$(printf '%s' "$PLAN" | tr -d '"\\')"
+grep -Eq "$READY" "$PLAN" || exit 0
+
+limit="$MAX"; why="default limit"
+if [ -f "$ORDERS" ]; then
+  until=$(grep -i '^[[:space:]]*Keep going until:' "$ORDERS" | head -n 1 | sed 's/^[^:]*:[[:space:]]*//' | cut -c1-16)
+  now=$(date '+%Y-%m-%d %H:%M')
+  case "$until" in
+    [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\ [0-9][0-9]:[0-9][0-9])
+      if awk -v a="$now" -v b="$until" 'BEGIN { exit !(a < b) }'; then
+        limit="$HARD_MAX"; why="owner's order: keep going until $until"
+      fi ;;
+  esac
 fi
+
+count=$(cat "$COUNT_FILE" 2>/dev/null); case "$count" in ''|*[!0-9]*) count=0 ;; esac
+[ "$count" -ge "$limit" ] && exit 0
+echo $((count + 1)) > "$COUNT_FILE"
+name=$(printf '%s' "$PLAN" | tr -d '"\\')
+printf '{"decision":"block","reason":"Keep working (R13, %s): %s has a step ready. Check the budget in STANDING_ORDERS, then start the step, or mark it WAIT (needs the owner) or RUNNING (background job) with the reason. End with Running / Next / Needed from you."}\n' "$why" "$name"
 exit 0

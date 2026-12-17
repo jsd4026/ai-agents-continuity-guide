@@ -1,6 +1,6 @@
 # [Project name]: always-on note
 
-Installed from the AI Agents Continuity Guide v5.1 (tag v5.1.3) on [date]. **Order of authority:** the owner's own words, then DECISIONS.md, then RULES.md (this project's copy of the rules). Don't read the guide's website again unless the owner asks for an update check.
+Installed from the AI Agents Continuity Guide v5.1 (tag v5.1.4) on [date]. **Order of authority:** the owner's own words, then DECISIONS.md, then RULES.md (this project's copy of the rules). Don't read the guide's website again unless the owner asks for an update check.
 Keep this file under ~200 lines: current rules and pointers only, no history.
 
 ## Start ritual (every session, and again after any memory reset)
@@ -11,7 +11,8 @@ Keep this file under ~200 lines: current rules and pointers only, no history.
 
 ## Keep working (R13)
 A side question or discussion never stops the work. After answering, go straight back to the next unblocked runbook step, in the same reply. Before ending ANY reply, check RUNBOOK.md and STANDING_ORDERS.md; if a step can be done, start it.
-Stop only when: the owner says stop or pause; every remaining step needs the owner (and the questions are asked); the budget is reached; or the runbook is complete.
+Stop only when: the owner says stop or pause; every remaining step needs the owner (and the questions are asked); the owner's end point or budget is reached; or the runbook is complete.
+When the owner says "keep working until X", record their words in STANDING_ORDERS.md and set its `Keep going until:` and `Budget:` lines. Check the budget every round. Mark a step RUNNING while waiting on a background job, and WAIT when it needs the owner.
 End every reply with: **Running:** ... **Next:** ... **Needed from you:** ...
 
 ## Records
