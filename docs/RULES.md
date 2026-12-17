@@ -1,4 +1,4 @@
-# The rules (v5.1.1)
+# The rules (v5.1.2)
 
 Sixteen rules. Each one gives:
 - **the rule** in plain words;

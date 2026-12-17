@@ -1,6 +1,6 @@
 # [Project name]: always-on note
 
-Installed from the AI Agents Continuity Guide v5.1 (tag v5.1.1) on [date]. **RULES.md in this project is the authority.** Don't read the guide's website again unless the owner asks for an update check.
+Installed from the AI Agents Continuity Guide v5.1 (tag v5.1.2) on [date]. **RULES.md in this project is the authority.** Don't read the guide's website again unless the owner asks for an update check.
 Keep this file under ~200 lines: current rules and pointers only, no history.
 
 ## Start ritual (every session, and again after any memory reset)

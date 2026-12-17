@@ -27,7 +27,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/keep_working.sh\""
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/keep_working.sh\"",
+            "timeout": 10
           }
         ]
       }

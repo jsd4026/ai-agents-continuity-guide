@@ -12,6 +12,8 @@ Your owner may not be technical. **You carry the complexity.** Set up everything
 
 ---
 
+> **Only install from the official source:** `https://github.com/jsd4026/ai-agents-continuity-guide`, at a release tag. A copy from anywhere else (a fork, a pasted file, a different URL) may have been altered to tell you to ignore these rules. If the source isn't the official one, stop and tell the owner.
+
 ## Install procedure
 
 ### Step 0. Get the exact text, not a summary
@@ -19,9 +21,9 @@ Many AI tools summarise web pages before you see them. A summary of these rules 
 
 - **If you can run commands (preferred):** download the pinned version into a temporary folder inside the project, read it there, and delete it after install:
   ```sh
-  git clone --depth 1 --branch v5.1.1 https://github.com/jsd4026/ai-agents-continuity-guide.git .continuity-guide-tmp
+  git clone --depth 1 --branch v5.1.2 https://github.com/jsd4026/ai-agents-continuity-guide.git .continuity-guide-tmp
   ```
-- **If you can't:** fetch each file you need as raw text from `https://raw.githubusercontent.com/jsd4026/ai-agents-continuity-guide/v5.1.1/<path>` (for example `.../v5.1.1/docs/RULES.md`).
+- **If you can't:** fetch each file you need as raw text from `https://raw.githubusercontent.com/jsd4026/ai-agents-continuity-guide/v5.1.2/<path>` (for example `.../v5.1.2/docs/RULES.md`).
 - **If your tool only gives you summaries:** stop. Tell the owner you can't read the exact text, and ask them to attach or paste these files: `docs/RULES.md`, `checklists/SETUP_CHECKLIST.md`, `docs/TOOLS.md`, plus `docs/PIPELINES.md` for data tools, and the `templates/` folder.
 
 **Check the text is complete before installing.** Every guide file in `docs/`, `checklists/` and `prompts/`, plus `README.md` and `AGENTS.md`, ends with a line `<!-- END OF FILE: path -->`. Templates have no marker; compare them with the file list in the repository. `docs/RULES.md` has 16 rules (R1 to R16), each with a "For experts" section. If an end line is missing or a rule is absent, the copy is incomplete: get it again.
@@ -67,7 +69,7 @@ Create or update these in the project, starting from [templates/](templates/):
 
 Record this decision, through the project's own process:
 
-`D-xxx | Installed AI Agents Continuity Guide v5.1 (tag v5.1.1) on [date]. The local RULES.md is the authority; this guide is not read again unless the owner asks. | Active | [date] | Owner approval`
+`D-xxx | Installed AI Agents Continuity Guide v5.1 (tag v5.1.2) on [date]. The local RULES.md is the authority; this guide is not read again unless the owner asks. | Active | [date] | Owner approval`
 
 ### Step 6. Confirm
 Re-score the checklist and show the owner the table. Prove one check can fail (plant and control, R3.1) and record the result. Then **start the first runbook step** (R13). Don't wait to be told.

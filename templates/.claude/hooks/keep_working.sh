@@ -4,9 +4,13 @@
 # STANDING_ORDERS.md doesn't say "Status: PAUSED", it tells the agent to continue instead of stopping.
 # It honours stop_hook_active, so it never forces more than one continuation in a row (no infinite loop).
 input=$(cat)
-case "$input" in
-  *'"stop_hook_active":true'*|*'"stop_hook_active": true'*) exit 0 ;;
-esac
+if command -v jq >/dev/null 2>&1; then
+  active=$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)
+  [ "$active" = "true" ] && exit 0
+else
+  # Fallback without jq: tolerate any spacing around the colon.
+  printf '%s' "$input" | grep -Eq '"stop_hook_active"[[:space:]]*:[[:space:]]*true' && exit 0
+fi
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 [ -f RUNBOOK.md ] || exit 0
 if [ -f STANDING_ORDERS.md ] && grep -qi 'Status: *PAUSED' STANDING_ORDERS.md; then exit 0; fi

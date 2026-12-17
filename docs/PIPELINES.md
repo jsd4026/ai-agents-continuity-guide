@@ -33,6 +33,8 @@ A failed check **stops that source and raises an alert.** It never becomes "no m
 
 Save what each run fetched (dated), so analysis can be re-run and a miss can be traced to "fetched wrong" or "judged wrong". Keep fetching and analysis as separate stages, with a checked data format between them.
 
+**Lineage:** every output record carries its source, fetch time, run ID, and the code and criteria versions that produced it, so any result can be traced back.
+
 **Personal data:** if captures name real people, record in the decision register where they're stored, who can see them, and when they're deleted.
 
 ## P5. Sources and terms

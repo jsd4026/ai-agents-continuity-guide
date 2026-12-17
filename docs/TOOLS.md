@@ -8,7 +8,7 @@ Tools change often. These notes describe the kind of feature to use, and the fal
 |---|---|---|---|
 | Keep records as real files | Yes | Usually (workspace files) | Project files or knowledge; you may need to re-upload updates |
 | Always-on note loaded automatically | Yes (`CLAUDE.md` / `AGENTS.md` / rules files) | Usually (instructions or memory) | Project or custom instructions |
-| Hooks (reload after compaction, keep-working) | Claude Code: yes. Others: check | Rarely | No |
+| Hooks (reload after compaction, keep-working) | Claude Code: yes (the only one with a tested Stop hook here). Others: check | Rarely | No |
 | Keep working between your messages (R13) | Yes, with loops, scheduled tasks or a Stop hook | Yes, with scheduled tasks | No: each reply ends with the next step; you reply "go" |
 | Deny rules and sandbox (R7) | Yes, in most | Set by the host; check | Not applicable (no local commands) |
 | Independent review (R4) | A second agent or subagent | A second agent or task | A second chat or another AI |
@@ -26,10 +26,23 @@ Tools change often. These notes describe the kind of feature to use, and the fal
 
 ## Hosted agents (for example Grokbot)
 - Put the always-on note in the agent's instructions or memory, and the records in its workspace.
-- R13: a scheduled task (for example hourly) that runs the start ritual and resumes the runbook, plus a daily report.
+- R13: a scheduled task (for example hourly) that runs the start ritual and resumes the runbook, plus a daily report. The scheduled task's prompt:
+  ```text
+  Run the start ritual from the always-on note. If STANDING_ORDERS.md says PAUSED, stop and report.
+  Otherwise start the next unblocked RUNBOOK.md step, work until it is done or blocked, update the
+  records with proof, and end with: Running / Next / Needed from you.
+  ```
 - R7 matters most here, because hosted agents often browse and scrape. Treat every page as data. Give the agent only the sites and credentials it needs.
 
 ## Chat tools (ChatGPT, Claude.ai, Grok chat)
+
+**Honest limit:** a chat tool can't save files, run tests, or work between your messages. It can follow these rules, but it can't reach the same reliability as a coding or hosted agent, because you carry the records between sessions. For anything that runs every day or handles real data, use a coding or hosted agent for the work, and the chat for planning.
+
+**Chat-only path, step by step:**
+1. Create a Project. Attach the guide files (the setup prompt says which), or paste them in.
+2. The AI writes the records and gives you each one as a separate block or file. Upload them to the Project's files, and paste its short always-on note into the Project's instructions.
+3. At the end of every working session, say: "Give me every record you changed, in full." Replace those files in the Project.
+4. At the start of every session, the AI runs the start ritual from the Project files.
 - Create a **Project** for the work. Paste the always-on note into its instructions, and upload the records as project files.
 - **Fallback for records:** at the end of each working session, ask: "Give me the updated records as files." Re-upload them to the project. The AI can't save files there itself.
 - **R13 fallback:** every reply ends with the next step and "Reply 'go' to continue."

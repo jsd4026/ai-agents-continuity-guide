@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.1.2: 2026-12-17
+Changes from an independent review:
+- **Chat tools:** an honest reliability limit and a step-by-step chat-only path (TOOLS.md).
+- **Hosted agents:** the exact scheduled-task prompt for keep-working.
+- **Keep-working hook:** reads `stop_hook_active` with jq when available, with a spacing-tolerant fallback; a 10-second timeout.
+- **Fake copies:** install only from the official repository, at a release tag (AGENTS.md, SETUP prompt, SECURITY.md).
+- **Pipelines:** lineage on every output record.
+- **Repository files:** CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, CITATION.cff.
+
 ## v5.1.1: 2026-12-17
 - **Exact text:** AGENTS.md Step 0 makes the AI get the guide word for word (clone the tag, or fetch the raw files), never a web-page summary, and check that each file is complete (end-of-file markers; 16 rules) before installing.
 - **Test tiers (R3.7):** fast checks after every change round; the full test set before each commit to security-critical code; the full suite nightly, before merging. Fits projects with long suites.
