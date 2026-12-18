@@ -1,4 +1,4 @@
-# Setup checklist (v5.2)
+# Setup checklist (v6)
 
 Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, with evidence (the file and line, or "not found"). Each item has a plain question; the rule ID points to the expert detail in [RULES.md](../docs/RULES.md).
 

@@ -1,6 +1,6 @@
 # [Project name]: always-on note
 
-Installed from the AI Agents Continuity Guide v5.2 (tag v5.2.0) on [date]. **Order of authority:** the owner's own words, then DECISIONS.md, then RULES.md (this project's copy of the rules). Don't read the guide's website again unless the owner asks for an update check.
+Installed from the AI Agents Continuity Guide v6 (tag v6.0.0) on [date]. **Order of authority:** the owner's own words, then DECISIONS.md, then RULES.md (this project's copy of the rules). Don't read the guide's website again unless the owner asks for an update check.
 Keep this file as short as it can be (200 lines is the ceiling): current rules and pointers only, no history. Give each rule its reason in a few words. No capitals emphasis. Put step-by-step procedures in a skill or script, and old one-off fixes in tasks/lessons.md.
 
 ## Start ritual (every session, and again after any memory reset)

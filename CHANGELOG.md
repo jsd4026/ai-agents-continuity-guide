@@ -1,5 +1,8 @@
 # Changelog
 
+## v6.0.0: 2026-12-18
+The same content as v5.2.0, renamed so the guide's version matches the owner's Continuity Rules v6 document. Nothing else changed. Projects on v5.2.0 don't need to do anything.
+
 ## v5.2.0: 2026-12-18
 Must-hold rules enforced by the setup, not by memory, after Anthropic's December 2026 Claude Code guidance and lessons from long multi-agent builds.
 - **Shorter always-on note (R1.6, R1.11):** 200 lines is the ceiling, not the target. Each rule gives its reason. No capitals emphasis. Procedures move to skills or scripts, and old fixes to lessons. Re-check it when the model changes.

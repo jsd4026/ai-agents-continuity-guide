@@ -2,7 +2,7 @@
 
 **Get software and daily work tools from AI that are as dependable as a professional team's, even if you don't write code yourself.**
 
-Works with ChatGPT, Claude, Grok, Grokbot, Cursor, Claude Code, Codex and any AI that can read text. Version **5.2.0**.
+Works with ChatGPT, Claude, Grok, Grokbot, Cursor, Claude Code, Codex and any AI that can read text. Version **6.0.0**.
 
 ---
 
@@ -32,8 +32,8 @@ This guide fixes all of these. **You don't need to understand the technical part
 **2. Paste this:**
 
 ```text
-Set up this project using the AI Agents Continuity Guide v5.2:
-https://github.com/jsd4026/ai-agents-continuity-guide/tree/v5.2.0
+Set up this project using the AI Agents Continuity Guide v6:
+https://github.com/jsd4026/ai-agents-continuity-guide/tree/v6.0.0
 Start with AGENTS.md. Get the exact files (clone the tag if you can run commands; never rely
 on a web-page summary). Read it once, install the method into this project's own files,
 explain in plain English what you set up and what you need from me, then keep working
@@ -101,7 +101,7 @@ flowchart LR
 
 - **AI agents:** start at [AGENTS.md](AGENTS.md). It's an install procedure: read once, set up, then work from the project's records.
 - **Developers:** every rule in [docs/RULES.md](docs/RULES.md) has a "For experts" section: hooks, plant-and-control, exact-line exceptions, sandboxing, Stop-hook continuation, evidence tiers. Templates are in [templates/](templates/); the scored checklist is in [checklists/SETUP_CHECKLIST.md](checklists/SETUP_CHECKLIST.md).
-- **Pin a version.** Point agents at a tag (for example `tree/v5.2.0`), never at `main`, so a later edit can't change what a running project follows.
+- **Pin a version.** Point agents at a tag (for example `tree/v6.0.0`), never at `main`, so a later edit can't change what a running project follows.
 
 ## Repository layout
 

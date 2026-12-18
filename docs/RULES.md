@@ -1,4 +1,4 @@
-# The rules (v5.2.0)
+# The rules (v6.0.0)
 
 Sixteen rules. Each one gives:
 - **the rule** in plain words;
@@ -312,7 +312,7 @@ Every rule applies to every project. The plain wording is the same rule as the e
 ## Short version for the always-on note
 
 ```text
-Follow RULES.md (installed from the AI Agents Continuity Guide v5.2). At every start and after any memory
+Follow RULES.md (installed from the AI Agents Continuity Guide v6). At every start and after any memory
 reset: read the always-on note, RULES.md, CONTEXT_BRIEF, DECISIONS, SPEC, RUNBOOK, lessons, OPEN_QUESTIONS
 and STANDING_ORDERS; summarise; list the next three steps; start work. Keep working: a side question
 never stops the work; before ending any reply, start the next unblocked step. Update records in the same
