@@ -2,7 +2,7 @@
 
 Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, with evidence (the file and line, or "not found"). Each item has a plain question; the rule ID points to the expert detail in [RULES.md](../docs/RULES.md).
 
-**Aligned** means no FAIL on C1-C34 and C39-C45 (C35-C38 too for data or scraping tools), and every PARTIAL is in the runbook with an owner.
+**Aligned** means no FAIL on C1-C34 and C39-C46 (C35-C38 too for data or scraping tools), and every PARTIAL is in the runbook with an owner. On the [solo path](../docs/SOLO_PATH.md), the items it lightens may be PARTIAL or N/A, with the reason in DECISIONS.md.
 
 ## Records and memory
 | ID | Plain question | Rule |
@@ -29,8 +29,9 @@ Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, w
 | C16 | Is each item tracked as code-complete, dev-verified and real-proven, with only real-proven counting for release? | R14 |
 | C17 | Are records updated in the same change as the work, and are out-of-date documents treated as a real problem? | R15 |
 | C39 | Is there a written verify procedure (run the real thing from a fresh copy, try a failing case, show the output), followed before every commit? | R3.9 |
-| C40 | Is there a fast check (under ~2 minutes) that the AI runs before every commit (inside the sandbox on your own computer), that runs automatically in cloud sessions and in CI, and have you been told plainly if nothing runs it automatically on your computer? | R3.10, R3.12 |
+| C40 | Is there a fast check (under ~2 minutes) that the AI runs before every commit (inside the sandbox on your own computer), that runs automatically on every commit (pre-commit check), in cloud sessions and in CI? | R3.10, R3.12, R3.13 |
 | C41 | Are committed tests, hooks, settings and the check script protected against edits? | R3.11 |
+| C46 | Does a pre-commit check refuse any commit while the fast check fails, whichever AI or person commits? | R3.13 |
 
 ## Review and agents
 | ID | Plain question | Rule |

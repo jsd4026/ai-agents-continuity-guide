@@ -1,0 +1,21 @@
+#!/bin/sh
+# Pre-commit fast check (AI Agents Continuity Guide, rules R3.10 and R3.13).
+# Git runs this before every commit, whichever AI tool (or person) makes the commit: Claude Code,
+# Grok Build, Codex, Cursor or a human. If scripts/check.sh fails, the commit is refused.
+# Install once, from the project folder:   git config core.hooksPath .githooks
+# It runs with the same access as the commit itself, so an AI whose commands run in a sandbox runs
+# it inside the sandbox. An AI can skip it with "git commit --no-verify"; the template deny rules
+# block that for Claude Code, other tools need the rule in the always-on note, and CI re-runs the
+# check on GitHub either way (R3.12).
+# It checks the files as they are in the folder, not only what is staged, so commit everything the
+# check depends on. core.hooksPath is a local setting: run the git config line again on every new clone.
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 1
+cd "$root" || exit 1
+if [ ! -f scripts/check.sh ]; then
+  echo "pre-commit: scripts/check.sh is missing; commit refused. Restore it (R3.10)." >&2
+  exit 1
+fi
+if ! sh scripts/check.sh; then
+  echo "pre-commit: fast check failed; commit refused. Fix it, or report it as failing (R3.10)." >&2
+  exit 1
+fi

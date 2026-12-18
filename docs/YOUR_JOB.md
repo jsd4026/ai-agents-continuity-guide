@@ -29,4 +29,13 @@ You don't need to understand the technical parts. Your AI sets them up and expla
 | It seems confused or forgetful | `Read the start records named in the always-on note and tell me where things stand.` |
 | Your daily tool says "nothing found" | `Prove the run worked: show today's known-match control and the per-site checks.` |
 
+## What a finished setup looks like
+After install, ask the AI to show you these. If any is missing, setup isn't finished.
+- **The records exist:** the always-on note, `CONTEXT_BRIEF.md`, `DECISIONS.md` with a row saying which guide version was installed, and `RUNBOOK.md`.
+- **A runbook row looks like this:** `| R-01 | Add the price export | REQ-03 | AI | - | check.sh passes; export matches known_prices.csv | NEXT | |`. Every step has a "Done means" check.
+- **Proof the checks can fail:** a line like "Broke the price rounding on purpose: check.sh FAILED (1 failure). Restored it: PASSED." with the date.
+- **The pre-commit check is on:** the AI tried to commit with a broken test and the commit was refused.
+- **The safety settings are listed:** the blocked commands, and the sandbox or separate account it uses, in plain words.
+- **What it needs from you:** a short list, each item with a ready answer.
+
 <!-- END OF FILE: docs/YOUR_JOB.md -->

@@ -2,7 +2,7 @@
 
 **Get software and daily work tools from AI that are as dependable as a professional team's, even if you don't write code yourself.**
 
-Works with ChatGPT, Claude, Grok, Grokbot, Cursor, Claude Code, Codex and any AI that can read text. Version **6.0.2**.
+Works with ChatGPT, Claude, Grok, Grokbot, Cursor, Claude Code, Codex and any AI that can read text. Version **6.0.3**.
 
 ---
 
@@ -33,7 +33,7 @@ This guide fixes all of these. **You don't need to understand the technical part
 
 ```text
 Set up this project using the AI Agents Continuity Guide v6:
-https://github.com/jsd4026/ai-agents-continuity-guide/tree/v6.0.2
+https://github.com/jsd4026/ai-agents-continuity-guide/tree/v6.0.3
 Start with AGENTS.md. Get the exact files (clone the tag if you can run commands; never rely
 on a web-page summary). Read it once, install the method into this project's own files,
 explain in plain English what you set up and what you need from me, then keep working
@@ -42,7 +42,7 @@ from the project's own records, not from that website.
 
 **3. Read its report, answer its questions, approve its plan.** From then on it works from your project's own records, keeps going until the work is done, and shows you proof.
 
-More: [docs/QUICKSTART.md](docs/QUICKSTART.md) · [Your job as the owner](docs/YOUR_JOB.md) · [Setup for your tool](docs/TOOLS.md) · [Worked example: a daily scraping tool](docs/EXAMPLE_DAILY_SCRAPER.md)
+More: [docs/QUICKSTART.md](docs/QUICKSTART.md) · [Your job as the owner](docs/YOUR_JOB.md) · [Setup for your tool](docs/TOOLS.md) · [Worked example: a daily scraping tool](docs/EXAMPLE_DAILY_SCRAPER.md) · [Simple personal tool? The solo path](docs/SOLO_PATH.md)
 
 ---
 
@@ -101,7 +101,7 @@ flowchart LR
 
 - **AI agents:** start at [AGENTS.md](AGENTS.md). It's an install procedure: read once, set up, then work from the project's records.
 - **Developers:** every rule in [docs/RULES.md](docs/RULES.md) has a "For experts" section: hooks, plant-and-control, exact-line exceptions, sandboxing, Stop-hook continuation, evidence tiers. Templates are in [templates/](templates/); the scored checklist is in [checklists/SETUP_CHECKLIST.md](checklists/SETUP_CHECKLIST.md).
-- **Pin a version.** Point agents at a tag (for example `tree/v6.0.2`), never at `main`, so a later edit can't change what a running project follows.
+- **Pin a version.** Point agents at a tag (for example `tree/v6.0.3`), never at `main`, so a later edit can't change what a running project follows.
 
 ## Repository layout
 
@@ -115,6 +115,8 @@ docs/RULES.md                    all rules, plain + expert layers
 docs/PIPELINES.md                extra rules for daily data and scraping tools
 docs/EXAMPLE_DAILY_SCRAPER.md    worked example, start to finish
 docs/ALIGN_EXISTING_PROJECT.md   bringing an existing project onto the method
+docs/SOLO_PATH.md                a lighter setup for simple personal tools
+docs/STANDARDS_MAP.md            how the rules map to NIST SSDF and OWASP
 docs/GLOSSARY.md                 plain meanings of the technical words
 docs/SOURCES.md                  the evidence
 checklists/SETUP_CHECKLIST.md    the AI scores your project against this

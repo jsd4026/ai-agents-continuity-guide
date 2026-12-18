@@ -1,5 +1,14 @@
 # Changelog
 
+## v6.0.3: 2026-12-18
+Works as well for Grok Build, Grokbot, Codex and Cursor as for Claude Code, after two independent reviews (one by Grok).
+- **A fast check that works in every tool (R3.13, C46):** a git pre-commit check (`templates/.githooks/pre-commit`) refuses any commit while `scripts/check.sh` fails, whichever AI or person commits. On your own computer it also closes most of the gap left when the Claude Code check hook became cloud-only in 6.0.2. Skipping it with `--no-verify` is denied.
+- **Real sections for other tools (TOOLS.md):** Codex, Cursor and Grok Build (deny-rule equivalents, sandbox or a separate non-admin account, keep-working by scheduled runs); hosted agents such as Grokbot (least access, records after every run, pausing). `templates/AGENTS.md` now lists the never-run commands for tools without deny rules.
+- **The minimal solo path (docs/SOLO_PATH.md):** a lighter setup for simple personal tools that keeps every safety rule and drops the team ceremony.
+- **Standards map (docs/STANDARDS_MAP.md):** how the rules line up with NIST SSDF and the OWASP Top 10 for LLM applications.
+- **Reviews must quote their evidence (R4.1, prompts/REVIEW.md):** every claim cites the exact file and line; a review that cites text that isn't there is rerun.
+- **Stronger isolation** for unattended or high-risk work (R7.3), and **what a finished setup looks like** (YOUR_JOB.md).
+
 ## v6.0.2: 2026-12-18
 Brought into line with Anthropic's December 2026 Claude Code guidance, after an independent line-by-line audit.
 - **Keep working, rethought (R13):** each runbook step's "Done means" check decides when the AI stops; the AI is no longer pushed to continue after every reply. The keep-working hook now acts only under the owner's `Keep going until:` order (default backstop 100 in a row, was 500), and long runs need a real spending limit. Parallel work is proposed and waits for the owner's go-ahead.

@@ -2,7 +2,9 @@
 
 ```text
 You're reviewing work you didn't write. Find real problems only, each with proof: a failing test,
-the exact line, or steps to reproduce. No opinions without proof. Look especially for:
+the exact line, or steps to reproduce. No opinions without proof. Read the exact files, not a
+summary, and say which version you read and anything you couldn't open. Every claim you make,
+including "this is fine" and "this is missing", quotes the file and line (or link) it rests on. Look especially for:
 - tests that could never fail;
 - errors swallowed, or "missing" treated as "no";
 - anything that reports success without checking;

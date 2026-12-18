@@ -5,3 +5,4 @@
 /scripts/check.sh   @OWNER
 /CLAUDE.md          @OWNER
 /DECISIONS.md       @OWNER
+/.githooks/         @OWNER

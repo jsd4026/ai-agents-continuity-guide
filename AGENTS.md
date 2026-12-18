@@ -21,10 +21,10 @@ Many AI tools summarise web pages before you see them. A summary of these rules 
 
 - **If you can run commands (preferred):** download the pinned version into a new temporary folder **outside** the project, so the project's own checks, scans and commits never see it. Read it there, and delete it after install with `rm -r "$GUIDE"` (the installed deny rules block `rm -rf`; if deleting is refused, tell the owner the folder's path instead):
   ```sh
-  GUIDE=$(mktemp -d) && git clone --depth 1 --branch v6.0.2 https://github.com/jsd4026/ai-agents-continuity-guide.git "$GUIDE/guide"
+  GUIDE=$(mktemp -d) && git clone --depth 1 --branch v6.0.3 https://github.com/jsd4026/ai-agents-continuity-guide.git "$GUIDE/guide"
   ```
   If your tool can only write inside the project, use `.continuity-guide-tmp/` there, add it to `.git/info/exclude` first, and tell the owner, because some projects scan every folder.
-- **If you can't:** fetch each file you need as raw text from `https://raw.githubusercontent.com/jsd4026/ai-agents-continuity-guide/v6.0.2/<path>` (for example `.../v6.0.2/docs/RULES.md`).
+- **If you can't:** fetch each file you need as raw text from `https://raw.githubusercontent.com/jsd4026/ai-agents-continuity-guide/v6.0.3/<path>` (for example `.../v6.0.3/docs/RULES.md`).
 - **If your tool only gives you summaries:** stop. Tell the owner you can't read the exact text, and ask them to attach or paste these files: `docs/RULES.md`, `checklists/SETUP_CHECKLIST.md`, `docs/TOOLS.md`, plus `docs/PIPELINES.md` for data tools, and the `templates/` folder.
 
 **Check the text is complete before installing.** Every guide file in `docs/`, `checklists/` and `prompts/`, plus `README.md` and `AGENTS.md`, ends with a line `<!-- END OF FILE: path -->`. Templates have no marker; compare them with the file list in the repository. `docs/RULES.md` has 16 rules (R1 to R16), each with a "For experts" section. If an end line is missing or a rule is absent, the copy is incomplete: get it again.
@@ -43,6 +43,7 @@ Score the project against [checklists/SETUP_CHECKLIST.md](checklists/SETUP_CHECK
 ### Step 4. Report and propose (plain English)
 Tell the owner:
 - **Where things stand:** 3-5 lines.
+- **Which path:** the full setup, or the [minimal solo path](docs/SOLO_PATH.md) if it's one owner and one AI on a simple personal tool that handles no one else's data, money or health. Say which you recommend and why.
 - **What I'll set up:** a numbered list, highest value first. Each item gets one plain sentence; put the technical detail in a short "for experts" note under it.
 - **What you'll need to do:** usually just approve, plus anything only they can do: accounts, money, physical steps.
 - **Conflicts:** name both sides; don't pick.
@@ -60,7 +61,7 @@ Create or update these in the project, starting from [templates/](templates/):
 | `RULES.md` (local copy) | A copy of [docs/RULES.md](docs/RULES.md), keeping every rule and its expert section. Mark project-specific changes inline as "[Project: ...]" and record each one in DECISIONS.md. **From now on it replaces this guide** (it ranks below the owner's words and the decision register). Change its last line to `<!-- END OF FILE: RULES.md -->`, and point its links to `templates/` and `prompts/` at the installed files (or remove them), since the guide copy is deleted after install. |
 | `CONTEXT_BRIEF.md`, `DECISIONS.md`, `SPEC.md`, `RUNBOOK.md` | From the templates. Keep the existing content; move it, don't drop it. |
 | `tasks/lessons.md`, `tasks/todo.md`, `OPEN_QUESTIONS.md`, `STANDING_ORDERS.md` | From the templates. |
-| Tool enforcement | Everything your tool supports: deny rules for what can't be undone, the reload-after-compaction hook, the Keep-working Stop hook (for owner-ordered runs), the verify skill, the fast check (`scripts/check.sh`, filled in with the project's real checks), the command sandbox (turned on, and checked with `/sandbox`), CI and branch protection if the code is on GitHub (`templates/.github/`; the owner turns on branch protection), scheduled resumption. Lock hooks and settings against edits once tested. See [templates/.claude/](templates/.claude/) and TOOLS.md. Where your tool can't do something, write the fallback into the always-on note. |
+| Tool enforcement | Everything your tool supports: deny rules for what can't be undone, the reload-after-compaction hook, the Keep-working Stop hook (for owner-ordered runs), the verify skill, the fast check (`scripts/check.sh`, filled in with the project's real checks), the pre-commit check that runs it before every commit in any tool (`templates/.githooks/`, then `git config core.hooksPath .githooks`), the command sandbox (or, where the tool has none, a separate non-admin account or VM) (turned on, and checked with `/sandbox`), CI and branch protection if the code is on GitHub (`templates/.github/`; the owner turns on branch protection), scheduled resumption. Lock hooks and settings against edits once tested. See [templates/.claude/](templates/.claude/) and TOOLS.md. Where your tool can't do something, write the fallback into the always-on note. |
 
 **Fit the project's own way of working:**
 - Add records through the project's own process. If its records are generated from source data (for example a register built by a script), change the source and regenerate. Never hand-edit generated files.
@@ -68,14 +69,16 @@ Create or update these in the project, starting from [templates/](templates/):
 - If the project already has equivalents of these records under other names, keep them and point to them ([ALIGN_EXISTING_PROJECT.md](docs/ALIGN_EXISTING_PROJECT.md)).
 - **Keep-working hook on an existing project:** if the plan isn't `RUNBOOK.md`, or its ready status isn't `NEXT`, set the hook's settings in the hook command (see [TOOLS.md](docs/TOOLS.md)). Then **test it**: run the hook on the real plan file and show the owner that, with a step ready, it stays quiet with no order, fires under a future `Keep going until:` line, and stays quiet when paused.
 - **Test the hooks on every install, new or existing:** with a step marked NEXT and a `Keep going until:` time in the future, run `keep_working.sh` by hand with `{"session_id":"t"}` on stdin: it must print a `block` decision; with `Status: PAUSED` it must print nothing. Run `check_before_stop.sh` the same way with `CLAUDE_CODE_REMOTE=true` set and one test broken on purpose: it must exit 2; with the test fixed, it must exit 0. Restore any test files you changed.
+- **Test the pre-commit check:** with one test broken on purpose, a commit must be refused; with it fixed, the commit goes through.
+- **Not Claude Code?** Follow your tool's section in [TOOLS.md](docs/TOOLS.md), install `templates/AGENTS.md` (it lists the never-run commands for tools without deny rules), and record in DECISIONS.md which protections your tool has and which fallbacks you used.
 - Delete the temporary copy of the guide from Step 0 when install is done.
 
 Record this decision, through the project's own process:
 
-`D-001 (or the next free ID) | Installed AI Agents Continuity Guide v6 (tag v6.0.2) on [date]. Order of authority: owner's words, then DECISIONS, then the local RULES.md; this guide is not read again unless the owner asks. | Active | [date] | Owner approval`
+`D-001 (or the next free ID) | Installed AI Agents Continuity Guide v6 (tag v6.0.3) on [date]. Order of authority: owner's words, then DECISIONS, then the local RULES.md; this guide is not read again unless the owner asks. | Active | [date] | Owner approval`
 
 ### Step 6. Confirm
-Re-score the checklist and show the owner the table. Prove one check can fail (plant and control, R3.1) and record the result. If the code isn't on GitHub (or similar) with CI, tell the owner plainly: on their computer nothing runs the fast check automatically; the AI runs it before every commit, and they can ask "run the check" any time, or turn the hook on locally with `CHECK_LOCAL=1` (TOOLS.md). Then **start the first runbook step** (R13). Don't wait to be told.
+Re-score the checklist and show the owner the table. Prove one check can fail (plant and control, R3.1) and record the result. Tell the owner plainly what runs the fast check automatically: the pre-commit check on every commit, CI on GitHub if set up, and (Claude Code cloud sessions) the Stop hook. If none of these could be set up, say so, and that they can ask "run the check" any time. Then **start the first runbook step** (R13). Don't wait to be told.
 
 ---
 
