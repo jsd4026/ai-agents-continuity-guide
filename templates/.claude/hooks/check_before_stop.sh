@@ -6,12 +6,20 @@
 # Retries are capped at CHECK_MAX in a row (default 3); after that it lets the agent stop, and the
 # failure must be reported and the checks re-run before merge. The owner's next message resets the
 # count (run with the argument "reset" from a UserPromptSubmit hook).
+#
+# Where it runs: hooks run OUTSIDE the sandbox, so on your own computer the project's tests would
+# have full access to it. Following Anthropic's guidance, this hook therefore runs the checks only in
+# cloud sessions (CLAUDE_CODE_REMOTE=true). On your own computer the AI runs scripts/check.sh itself,
+# inside the sandbox, as part of the verify skill, and CI runs it again on every pull request.
+# To run it locally anyway (you accept that the tests run unsandboxed), put CHECK_LOCAL=1 in front of
+# this hook's command in .claude/settings.json: "CHECK_LOCAL=1 sh \"$CLAUDE_PROJECT_DIR/...\"".
 CHECK="${CHECK_SCRIPT:-scripts/check.sh}"
 MAX="${CHECK_MAX:-3}"
 input=$(cat)
 sid=$(printf '%s' "$input" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | tr -cd 'A-Za-z0-9_-')
 COUNT_FILE="${TMPDIR:-/tmp}/check_before_stop_${sid:-default}"
 if [ "$1" = "reset" ]; then rm -f "$COUNT_FILE"; exit 0; fi
+[ "$CLAUDE_CODE_REMOTE" = "true" ] || [ "$CHECK_LOCAL" = "1" ] || exit 0
 if ! cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null; then
   out="check hook: cannot open the project folder"; rc=2
 elif [ ! -f "$CHECK" ]; then
@@ -34,4 +42,7 @@ if [ "$count" -ge "$MAX" ]; then
 fi
 echo $((count + 1)) > "$COUNT_FILE" 2>/dev/null
 printf 'Fast check failed (attempt %s of %s). Fix it, or if you cannot, stop and report it as failing:\n%s\n' "$((count + 1))" "$MAX" "$(printf '%s' "$out" | tail -n 40)" >&2
+# Keep this line: if stdout is empty and the test output on stderr happens to contain "No such file",
+# Claude Code treats the hook itself as missing and lets the agent stop.
+echo "check hook: fast check failed"
 exit 2

@@ -1,5 +1,14 @@
 # Changelog
 
+## v6.0.2: 2026-12-18
+Brought into line with Anthropic's December 2026 Claude Code guidance, after an independent line-by-line audit.
+- **Keep working, rethought (R13):** each runbook step's "Done means" check decides when the AI stops; the AI is no longer pushed to continue after every reply. The keep-working hook now acts only under the owner's `Keep going until:` order (default backstop 100 in a row, was 500), and long runs need a real spending limit. Parallel work is proposed and waits for the owner's go-ahead.
+- **Lighter start (R2.1):** each session reads the brief, the Active decisions, the next runbook steps and the standing orders; RULES.md, the spec, lessons and questions are read when the task needs them. The always-on note template is rewritten: shorter, a reason for every rule, no capitals emphasis.
+- **Clear goals with a check (R4.3)** replace "one small named task at a time".
+- **Fast-check hook fixed:** it now prints a line on normal output when it fails (without it, test output containing "No such file" could let the AI stop), and runs only in cloud sessions by default, because hooks run outside the sandbox. On your own computer the AI runs the check inside the sandbox through the verify skill; `CHECK_LOCAL=1` opts the hook in.
+- **New CI layer (R3.12, C45):** templates for a GitHub Actions check on every pull request and a CODEOWNERS file, plus the owner's branch-protection steps.
+- **Settings:** the sandbox fails closed (`failIfUnavailable`); new deny rules for `git * --hard*` and `gh api *merge*`; the compaction reminder matches the lighter start. TOOLS.md adds secret-file read rules, a `/permissions` check, `/context`, path-scoped rules and spending limits.
+
 ## v6.0.1: 2026-12-18
 Fixes from a real test install of v6.0.0 and a check of the Claude Code facts against Anthropic's documentation.
 - **Keep-working hook fixed:** on a fresh install it never fired, because a comment in the STANDING_ORDERS template contained the words "Status: PAUSED". The comment is reworded, and the hook now reads only a line that starts with `Status:`. Projects installed from v5.1.4 to v6.0.0 should re-copy both files (`templates/STANDING_ORDERS.md` comment line and `templates/.claude/hooks/keep_working.sh`).

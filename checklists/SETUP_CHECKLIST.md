@@ -2,7 +2,7 @@
 
 Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, with evidence (the file and line, or "not found"). Each item has a plain question; the rule ID points to the expert detail in [RULES.md](../docs/RULES.md).
 
-**Aligned** means no FAIL on C1-C34 and C39-C44 (C35-C38 too for data or scraping tools), and every PARTIAL is in the runbook with an owner.
+**Aligned** means no FAIL on C1-C34 and C39-C45 (C35-C38 too for data or scraping tools), and every PARTIAL is in the runbook with an owner.
 
 ## Records and memory
 | ID | Plain question | Rule |
@@ -29,7 +29,7 @@ Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, w
 | C16 | Is each item tracked as code-complete, dev-verified and real-proven, with only real-proven counting for release? | R14 |
 | C17 | Are records updated in the same change as the work, and are out-of-date documents treated as a real problem? | R15 |
 | C39 | Is there a written verify procedure (run the real thing from a fresh copy, try a failing case, show the output), followed before every commit? | R3.9 |
-| C40 | Does a fast check (under ~2 minutes) run automatically before the AI finishes, where the tool allows, with retries capped? | R3.10 |
+| C40 | Is there a fast check (under ~2 minutes) that the AI runs before every commit (inside the sandbox on your own computer), that runs automatically in cloud sessions and in CI, and have you been told plainly if nothing runs it automatically on your computer? | R3.10, R3.12 |
 | C41 | Are committed tests, hooks, settings and the check script protected against edits? | R3.11 |
 
 ## Review and agents
@@ -45,9 +45,10 @@ Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, w
 ## Keep working
 | ID | Plain question | Rule |
 |---|---|---|
-| C22 | Does the AI go back to the plan after a side question, and check the plan before ending every reply? | R13.1 |
-| C23 | Is keep-working enforced where the tool allows (a Stop hook, a loop or a scheduled task), and is the fallback written where it doesn't? | R13.4-R13.7 |
-| C24 | Does every reply end with a status line: running, next, needed? | R13.3 |
+| C22 | Does every plan step have a "Done means" check the AI works to? | R13.1, R4.3 |
+| C23 | When you order a long unattended run, is it enforced (a Stop hook, a loop or a scheduled task) with a real spending limit, and is the fallback written where the tool can't? | R13.4-R13.7 |
+| C24 | Does each stretch of work end with what's running, what's next and what's needed from you? | R13.3 |
+| C45 | If the code is on GitHub or similar: do the checks run there on every change, is the main branch protected, and do changes to tests and settings need your review? | R3.12 |
 
 ## Safety
 | ID | Plain question | Rule |

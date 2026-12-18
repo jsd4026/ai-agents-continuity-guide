@@ -1,0 +1,7 @@
+# Changes to these files need the owner's review before they can merge (rules R3.11, R3.12).
+# Replace @OWNER with the owner's GitHub username, and add the project's acceptance-test files.
+/.claude/           @OWNER
+/.github/           @OWNER
+/scripts/check.sh   @OWNER
+/CLAUDE.md          @OWNER
+/DECISIONS.md       @OWNER

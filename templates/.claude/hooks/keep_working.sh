@@ -3,10 +3,12 @@
 #
 # As a Stop hook: when the agent tries to end its turn while the plan has a step marked ready, it tells
 # the agent to continue instead of stopping.
-#   - Default: at most KEEP_WORKING_MAX continuations in a row (default 5), then it lets the agent stop.
+#   - Default: it does nothing (KEEP_WORKING_MAX=0). Anthropic's guidance is that pushing a model to
+#     "keep going" causes over-work; in normal use the plan's "Done means" check decides when it stops.
 #   - Owner's standing order: if STANDING_ORDERS.md has a line "Keep going until: YYYY-MM-DD HH:MM"
 #     (local time) that is still in the future, it keeps the agent going until then, up to
-#     KEEP_WORKING_HARD_MAX continuations in a row (default 500) as a runaway backstop.
+#     KEEP_WORKING_HARD_MAX continuations in a row (default 100) as a runaway backstop. This is for
+#     unattended runs the owner asked for; pair it with a real spending limit (TOOLS.md).
 #   - Never pushes when STANDING_ORDERS.md says "Status: PAUSED", or when no step is marked ready.
 #     While waiting on a long background job, mark that step RUNNING (not NEXT) so it isn't pushed.
 # As a UserPromptSubmit hook, run with the argument "reset": the owner's message resets the count.
@@ -15,13 +17,13 @@
 #   KEEP_WORKING_PLAN      plan file                (default RUNBOOK.md)
 #   KEEP_WORKING_READY     grep -E pattern for a ready step (default: a table cell reading NEXT)
 #   KEEP_WORKING_ORDERS    standing-orders file     (default STANDING_ORDERS.md)
-#   KEEP_WORKING_MAX       default continuations in a row (default 5)
-#   KEEP_WORKING_HARD_MAX  ceiling under a "Keep going until" order (default 500)
+#   KEEP_WORKING_MAX       continuations in a row without an order (default 0: none)
+#   KEEP_WORKING_HARD_MAX  ceiling under a "Keep going until" order (default 100)
 PLAN="${KEEP_WORKING_PLAN:-RUNBOOK.md}"
 READY="${KEEP_WORKING_READY:-\|[[:space:]]*NEXT([[:space:]]|\||$)}"
 ORDERS="${KEEP_WORKING_ORDERS:-STANDING_ORDERS.md}"
-MAX="${KEEP_WORKING_MAX:-5}"
-HARD_MAX="${KEEP_WORKING_HARD_MAX:-500}"
+MAX="${KEEP_WORKING_MAX:-0}"
+HARD_MAX="${KEEP_WORKING_HARD_MAX:-100}"
 
 input=$(cat)
 if command -v jq >/dev/null 2>&1; then
@@ -55,5 +57,5 @@ count=$(cat "$COUNT_FILE" 2>/dev/null); case "$count" in ''|*[!0-9]*) count=0 ;;
 [ "$count" -ge "$limit" ] && exit 0
 echo $((count + 1)) > "$COUNT_FILE"
 name=$(printf '%s' "$PLAN" | tr -d '"\\')
-printf '{"decision":"block","reason":"Keep working (R13, %s): %s has a step ready. Check the budget in STANDING_ORDERS, then start the step, or mark it WAIT (needs the owner) or RUNNING (background job) with the reason. End with Running / Next / Needed from you."}\n' "$why" "$name"
+printf '{"decision":"block","reason":"Keep working (R13, %s): %s has a step ready. Check the budget in STANDING_ORDERS, then start the step, or mark it WAIT (needs the owner) or RUNNING (background job) with the reason."}\n' "$why" "$name"
 exit 0

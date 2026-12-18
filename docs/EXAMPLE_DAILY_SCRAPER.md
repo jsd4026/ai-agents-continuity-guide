@@ -17,7 +17,7 @@ You paste the setup prompt. The AI asks what you want, then creates:
 | OPEN_QUESTIONS | Q-001 "Does 'near the water' mean within 1 mile or 2?" (Default: hold the criterion; flag possible matches for review.) |
 
 ## 2. Building (days 1-5)
-The AI builds one site at a time (R4.3: one clear task). For each site it adds the every-run checks from [PIPELINES.md](PIPELINES.md):
+The AI builds one site at a time (R4.3: a clear goal, done when that site's known-match control passes). For each site it adds the every-run checks from [PIPELINES.md](PIPELINES.md):
 
 | Check | Example |
 |---|---|

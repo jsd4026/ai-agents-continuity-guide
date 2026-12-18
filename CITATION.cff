@@ -3,7 +3,7 @@ message: "If you use this guide, please cite it as below."
 title: "AI Agents Continuity Guide"
 authors:
   - name: "jsd4026"
-version: "6.0.1"
+version: "6.0.2"
 date-released: "2026-12-18"
 license: CC-BY-4.0
 repository-code: "https://github.com/jsd4026/ai-agents-continuity-guide"

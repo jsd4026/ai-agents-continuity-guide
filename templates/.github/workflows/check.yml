@@ -1,0 +1,20 @@
+# CI fast check (AI Agents Continuity Guide, rule R3.12).
+# Runs scripts/check.sh on every pull request and every push to the main branch, on GitHub's
+# machines, so a change can't merge with failing checks even if a local hook was skipped.
+# Install: add any setup steps the project's checks need (for example actions/setup-python) before
+# "Fast check". Then, in the repository's settings, make this check required (see TOOLS.md).
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fast check
+        run: sh scripts/check.sh

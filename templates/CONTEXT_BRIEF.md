@@ -25,7 +25,7 @@ Current state only. No history. Under ~15 pages. Last updated: [date].
 | Frozen history | [path] |
 
 ## How we work
-- Method: AI Agents Continuity Guide v6 (tag v6.0.1).
+- Method: AI Agents Continuity Guide v6 (tag v6.0.2).
 - Owner question batch: once a day, in OPEN_QUESTIONS.md.
 - Reviews: [who reviews what, and when].
 

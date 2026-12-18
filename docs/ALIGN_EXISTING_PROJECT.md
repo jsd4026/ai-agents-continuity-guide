@@ -17,7 +17,7 @@ Most projects already have some of this, under other names. Aligning means **map
 2. **Score:** run [checklists/SETUP_CHECKLIST.md](../checklists/SETUP_CHECKLIST.md) and record the evidence.
 3. **Map:** make a table of method file | existing file | action (keep / point to / create / merge).
 4. **Propose:** a numbered change list, highest value first, with the rule ID for each. Owner approves.
-5. **Apply:** make the approved changes, install the local RULES.md, and record the install as a decision row ("Installed AI Agents Continuity Guide v6, tag v6.0.1").
+5. **Apply:** make the approved changes, install the local RULES.md, and record the install as a decision row ("Installed AI Agents Continuity Guide v6, tag v6.0.2").
 6. **Confirm:** re-run the checklist and record the results in the runbook.
 7. **Prove one check:** pick the highest-risk existing test and show it can fail (plant and control). Many existing tests can't; that's normal, and finding them is the point.
 
@@ -31,7 +31,7 @@ Most projects already have some of this, under other names. Aligning means **map
 | The agent marks its own work done | Add an independent review step (R4.1) and an evidence column (R3.8). |
 | Questions arrive all day | Start the daily batch (R10.3) with defaults. |
 | The agent reads web pages | Add the containment rules (R7) and a sandbox before anything else. |
-| The AI stops after every side question | Add the keep-working rule (R13) to the always-on note and, where the tool allows, the Stop hook or a scheduled task. |
+| The AI stops halfway, or idles during a run you ordered | Give each runbook step a "Done means" check (R13.1); for owner-ordered long runs, add the keep-working Stop hook or a scheduled task. |
 | Several AIs, each with its own notes | Pick one lead and one set of records (R16); fold the others' notes into them. |
 | "Done" means it passed on the AI's own setup | Add the three proof levels (R14); only real-proven counts. |
 

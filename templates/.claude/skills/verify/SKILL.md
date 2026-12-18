@@ -12,7 +12,7 @@ Follow these steps before every commit and attach the output to the commit or th
 3. **Run the real thing:** [how to start this project's app or run its pipeline: the exact command].
 4. **Exercise the changed part:** [how to reach the feature, page, command or source that changed].
 5. **Try one failing case:** bad input, a missing file, a blocked source. It must fail clearly, not report success.
-6. **Run the fast check:** `sh scripts/check.sh`.
+6. **Run the fast check:** `sh scripts/check.sh`, through the normal command tool so it runs inside the sandbox. It must pass before you commit.
 7. **Show the proof:** paste the command output, counts or a screenshot of the app's own window. Say plainly what you could not check.
 
 <!-- Install: replace the [bracketed] lines with this project's exact commands, then run this once and record the result. -->
