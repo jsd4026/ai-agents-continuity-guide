@@ -1,13 +1,13 @@
-# Setup checklist (v5.1)
+# Setup checklist (v5.2)
 
 Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, with evidence (the file and line, or "not found"). Each item has a plain question; the rule ID points to the expert detail in [RULES.md](../docs/RULES.md).
 
-**Aligned** means no FAIL on C1-C34 (C35-C38 too for data or scraping tools), and every PARTIAL is in the runbook with an owner.
+**Aligned** means no FAIL on C1-C34 and C39-C44 (C35-C38 too for data or scraping tools), and every PARTIAL is in the runbook with an owner.
 
 ## Records and memory
 | ID | Plain question | Rule |
 |---|---|---|
-| C1 | Is there an always-on note the AI reads automatically, short (under ~200 lines), with the start ritual and the keep-working rule? | R1.6, R2.1, R13 |
+| C1 | Is there an always-on note the AI reads automatically, short (200 lines at most, with a reason for each rule), with the start ritual and the keep-working rule? | R1.6, R2.1, R13 |
 | C2 | Is there a local RULES.md, installed from a named guide version, with project changes marked and recorded as decisions? | R1.7, R2.7 |
 | C3 | Is there a context brief with today's state only (no history)? | R1.1 |
 | C4 | Is there a decision list with ID, rule, Active/Superseded, date and source? | R1.2 |
@@ -28,6 +28,9 @@ Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, w
 | C15 | Are "zero" or empty results treated as alarms where they could hide a failure? | R3.4 |
 | C16 | Is each item tracked as code-complete, dev-verified and real-proven, with only real-proven counting for release? | R14 |
 | C17 | Are records updated in the same change as the work, and are out-of-date documents treated as a real problem? | R15 |
+| C39 | Is there a written verify procedure (run the real thing from a fresh copy, try a failing case, show the output), followed before every commit? | R3.9 |
+| C40 | Does a fast check (under ~2 minutes) run automatically before the AI finishes, where the tool allows, with retries capped? | R3.10 |
+| C41 | Are committed tests, hooks, settings and the check script protected against edits? | R3.11 |
 
 ## Review and agents
 | ID | Plain question | Rule |
@@ -36,6 +39,8 @@ Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, w
 | C19 | Are AI tasks briefed as clear, named tasks (never "make it pass")? | R4.2, R4.3 |
 | C20 | Is it written down which AI model does which kind of job? | R4.4 |
 | C21 | If several AIs work together: is there one lead and one set of records, with only your words counting as approval? | R16, R11.3 |
+| C42 | Are reviews capped (at most 5 minor points, one review round plus one verification round), and does the loop cap stop chained exceptions? | R4.1, R5.3 |
+| C43 | Is the number of parallel sessions capped (3 by default, or a recorded number), and is there a look-back every few weeks? | R4.6, R4.8 |
 
 ## Keep working
 | ID | Plain question | Rule |
@@ -47,7 +52,8 @@ Your AI scores the project against this list: **PASS / PARTIAL / FAIL / N/A**, w
 ## Safety
 | ID | Plain question | Rule |
 |---|---|---|
-| C25 | Are dangerous commands blocked by deny rules (mass delete, force-push, history rewrite, disk erase)? | R7.4, R8.6 |
+| C25 | Are dangerous commands blocked by deny rules (mass delete, force-push, history rewrite, discarding work, merging, disk erase, reading secret files)? | R7.4, R7.5, R8.6 |
+| C44 | Is the AI's command sandbox on where the tool offers one (or a separate account or VM where it doesn't), and is the always-on note short, with a reason for each rule? | R7.3, R1.6 |
 | C26 | Are check exceptions exact single lines, never whole files without your approval? | R5.2 |
 | C27 | Is the AI told to stay inside the project and stop only what it started? | R6.1, R6.5 |
 | C28 | Are AIs that read web pages or outside files told to treat them as information, never orders, with least access and a sandbox where possible? | R7 |

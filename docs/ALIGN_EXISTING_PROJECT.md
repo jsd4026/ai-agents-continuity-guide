@@ -17,7 +17,7 @@ Most projects already have some of this, under other names. Aligning means **map
 2. **Score:** run [checklists/SETUP_CHECKLIST.md](../checklists/SETUP_CHECKLIST.md) and record the evidence.
 3. **Map:** make a table of method file | existing file | action (keep / point to / create / merge).
 4. **Propose:** a numbered change list, highest value first, with the rule ID for each. Owner approves.
-5. **Apply:** make the approved changes, install the local RULES.md, and record the install as a decision row ("Installed AI Agents Continuity Guide v5.1, tag v5.1.4").
+5. **Apply:** make the approved changes, install the local RULES.md, and record the install as a decision row ("Installed AI Agents Continuity Guide v5.2, tag v5.2.0").
 6. **Confirm:** re-run the checklist and record the results in the runbook.
 7. **Prove one check:** pick the highest-risk existing test and show it can fail (plant and control). Many existing tests can't; that's normal, and finding them is the point.
 

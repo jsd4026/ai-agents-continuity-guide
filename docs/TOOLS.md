@@ -22,7 +22,13 @@ Tools change often. These notes describe the kind of feature to use, and the fal
   - `KEEP_WORKING_ORDERS`: the standing-orders file checked for `Status: PAUSED` (default `STANDING_ORDERS.md`).
 
   Example command: `KEEP_WORKING_PLAN=BACKLOG.md KEEP_WORKING_READY='[|] *TODO *[|]' sh "$CLAUDE_PROJECT_DIR/.claude/hooks/keep_working.sh"`. Test it after setup (AGENTS.md Step 5). If the plan file is missing, the hook does nothing, so a wrong name fails quietly; the test is what catches that.
-- Turn on the sandbox for work that reads untrusted content.
+- **Deny rules for what can't be undone (R7.5):** the template blocks destructive git commands and reading secret files. `git restore` is blocked as a whole, so to unstage a file use `git reset HEAD <file>`. Before locking, remove old broad "allow" rules (see Approval mode below). After setup is tested, lock the hooks, project settings and check script against edits: add `Edit(/.claude/hooks/**)`, `Edit(/.claude/settings.json)` and `Edit(/scripts/check.sh)` to the deny list. From then on, changes to them go through the owner. Start Claude Code from the project folder, or the project settings don't apply.
+- **Verify procedure (R3.9):** write `.claude/skills/verify/SKILL.md`: how to run the app or pipeline from a fresh copy with test data, exercise the changed part, try one failing case, and show the output.
+- **Fast check by hook (R3.10):** write `scripts/check.sh` (under ~2 minutes, non-zero exit on any failure) and run it from a second `Stop` hook. The hook must exit **2** on failure, with the failure text on stderr: exit 2 sends the AI back to work, while any other non-zero code is ignored as a broken hook. Hooks are cancelled after 10 minutes (set `timeout` in seconds). Cap retries at 3 (a counter file, as in keep_working.sh), and re-run the checks before merge. Break one test on purpose to prove the hook sends the AI back.
+- **Sandbox (R7.3):** turn it on with `/sandbox` for every session, with writes limited to the project and a network allowlist. Git over SSH stops working inside it; push yourself, or use a token. Native Windows has no sandbox: use a separate non-admin account or a VM.
+- **Approval mode:** prefer auto mode (a safety classifier approves routine commands) over approving everything by hand or skipping permissions. Remove old broad "allow" rules from `.claude/settings.local.json`.
+- **Cloud threads may not load the project's deny rules or hooks** (Anthropic, December 2026). Keep secrets and private data out of them, and let the check script or CI catch what the rules would have stopped.
+- **Always-on note:** re-check it with `/doctor prompt-audit` (where your version has it) when the model changes.
 
 ### Run it unattended (Claude Code)
 1. Tell it plainly how long to go: "Keep working through the plan until Friday 8 a.m., or until 90% of this week's credits, whichever comes first."

@@ -10,6 +10,8 @@ the exact line, or steps to reproduce. No opinions without proof. Look especiall
 - secrets in code;
 - anything outside what the task asked for.
 Rate each finding P0 (stop now), P1 (fix before use), P2 (fix soon) or P3 (note).
+Report at most 5 minor (P3) points; put any more in one line. One review round: report everything
+you find now, rather than holding some back for a later round.
 
 The task was: [paste the task]
 The work: [paste the code, or attach files]

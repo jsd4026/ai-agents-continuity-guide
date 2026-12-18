@@ -1,5 +1,16 @@
 # Changelog
 
+## v5.2.0: 2026-12-18
+Must-hold rules enforced by the setup, not by memory, after Anthropic's December 2026 Claude Code guidance and lessons from long multi-agent builds.
+- **Shorter always-on note (R1.6, R1.11):** 200 lines is the ceiling, not the target. Each rule gives its reason. No capitals emphasis. Procedures move to skills or scripts, and old fixes to lessons. Re-check it when the model changes.
+- **Verify procedure (R3.9)** followed before every commit, and a **fast check run by a Stop hook (R3.10)**: exit 2 sends the AI back; any other code is ignored; 10-minute hook limit; retries capped at 3.
+- **Tests, hooks and settings locked (R3.11)** against edits once committed.
+- **Review limits (R4.1):** at most 5 minor points, one review round plus one verification round, and the author never approves its own change.
+- **At most 3 parallel sessions by default (R4.6);** cloud threads and some subagents don't load deny rules or hooks. **Look back (R4.8)** every few weeks.
+- **Loop cap as a hard trigger (R5.3):** a third chained exception, more than three rulings on one change in a day, or three blocked merges.
+- **Sandbox every agent's commands (R7.3),** and **deny rules for what can't be undone (R7.5).** The settings template now also blocks `checkout --`, `restore`, `clean`, `stash drop`, merging pull requests and reading secret files.
+- New checklist items C39-C44; the review prompt caps minor points; plain-English rule summaries updated to match; new source in SOURCES.md.
+
 ## v5.1.4: 2026-12-17
 Keep working, made dependable for long runs.
 - **The owner's keep-going order is enforced:** "keep working until X" is recorded in STANDING_ORDERS.md with a `Keep going until:` line and a `Budget:` line. The hook keeps the session going until then, and stop or pause always wins.

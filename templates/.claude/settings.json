@@ -6,8 +6,19 @@
       "Bash(git push -f*)",
       "Bash(git reset --hard*)",
       "Bash(git rebase*)",
+      "Bash(git checkout -- *)",
+      "Bash(git restore *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop*)",
+      "Bash(gh pr merge*)",
       "Bash(diskutil erase*)",
-      "Bash(mkfs*)"
+      "Bash(mkfs*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.azure/**)"
     ]
   },
   "hooks": {

@@ -1,8 +1,8 @@
 # Prompt: set up a project (new or existing)
 
 ```text
-Set up this project using the AI Agents Continuity Guide v5.1:
-https://github.com/jsd4026/ai-agents-continuity-guide/tree/v5.1.4
+Set up this project using the AI Agents Continuity Guide v5.2:
+https://github.com/jsd4026/ai-agents-continuity-guide/tree/v5.2.0
 
 Use only that official address. Start with AGENTS.md and follow its install procedure. Get the exact text, not a web summary: if you
 can run commands, clone that tag into a temporary folder; otherwise fetch the raw files. Read the guide
