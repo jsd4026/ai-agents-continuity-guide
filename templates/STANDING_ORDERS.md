@@ -15,4 +15,4 @@ Budget: [for example "up to 90% of this week's credits", or blank]
 
 ## Status
 Status: ACTIVE
-<!-- Change to "Status: PAUSED" (with the date and the owner's words) to stop the keep-working hook at once. -->
+<!-- To stop the keep-working hook at once, change the word ACTIVE above to PAUSED, and add the date and the owner's words. -->

@@ -1,4 +1,4 @@
-# The rules (v6.0.0)
+# The rules (v6.0.1)
 
 Sixteen rules. Each one gives:
 - **the rule** in plain words;

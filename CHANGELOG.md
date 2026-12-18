@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.0.1: 2026-12-18
+Fixes from a real test install of v6.0.0 and a check of the Claude Code facts against Anthropic's documentation.
+- **Keep-working hook fixed:** on a fresh install it never fired, because a comment in the STANDING_ORDERS template contained the words "Status: PAUSED". The comment is reworded, and the hook now reads only a line that starts with `Status:`. Projects installed from v5.1.4 to v6.0.0 should re-copy both files (`templates/STANDING_ORDERS.md` comment line and `templates/.claude/hooks/keep_working.sh`).
+- **New templates:** `scripts/check.sh`, the fast-check Stop hook `check_before_stop.sh` (exits only 0 or 2, at most 3 tries in a row), and the verify skill. The settings template now runs the check hook and turns the sandbox on.
+- **Deny rules** use the spacing Anthropic recommends; force push and `mkfs` keep the wider match on purpose.
+- **Clearer instructions:** the local RULES.md's end line and links; locking tests by name so new tests can still be added, and that edit locks don't cover shell writes; Claude Code's limit of 8 Stop-hook pushes in a row; which cloud sessions load project rules; WSL2 on Windows; auto mode and old allow rules; a hook test on every install.
+- Templates no longer say "v5"; the install decision row uses D-001.
+
 ## v6.0.0: 2026-12-18
 The same content as v5.2.0, renamed so the guide's version matches the owner's Continuity Rules v6 document. Nothing else changed. Projects on v5.2.0 don't need to do anything.
 

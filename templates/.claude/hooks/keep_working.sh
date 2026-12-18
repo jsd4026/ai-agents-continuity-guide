@@ -36,7 +36,7 @@ if [ "$1" = "reset" ]; then rm -f "$COUNT_FILE"; exit 0; fi
 
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 [ -f "$PLAN" ] || exit 0
-if [ -f "$ORDERS" ] && grep -qi 'Status: *PAUSED' "$ORDERS"; then exit 0; fi
+if [ -f "$ORDERS" ] && grep -Eqi '^[[:space:]]*Status:[[:space:]]*PAUSED' "$ORDERS"; then exit 0; fi
 grep -Eq "$READY" "$PLAN" || exit 0
 
 limit="$MAX"; why="default limit"
